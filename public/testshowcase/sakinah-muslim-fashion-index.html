@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sakinah — Busana Muslimah Elegan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], serif: ['"Playfair Display"', 'serif'] },
+      colors: {
+        cream: { 50: '#fdfbf7', 100: '#faf6ef', 200: '#f2eadc' },
+        emerald2: { 700: '#24483f', 800: '#1c3a33', 900: '#142b26' },
+        gold: { 300: '#dcc395', 400: '#c9a96e', 500: '#b08d57', 600: '#94733f' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root { --em:#1c3a33; --gold:#b08d57; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background:#fdfbf7; color:#1f2a27; -webkit-tap-highlight-color: transparent; }
+  .font-serif { font-family: 'Playfair Display', serif; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #d9ccb4; border-radius: 99px; }
+  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(18px);} to { opacity:1; transform:none; } }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  @keyframes scaleIn { from { opacity:0; transform: scale(.94) translateY(10px);} to { opacity:1; transform:none; } }
+  @keyframes slideInR { from { transform: translateX(100%);} to { transform:none; } }
+  @keyframes toastIn { from { opacity:0; transform: translateY(-16px) scale(.95);} to { opacity:1; transform:none; } }
+  @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  @keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+  @keyframes pop { 0% { transform: scale(1) } 40% { transform: scale(1.35) } 100% { transform: scale(1) } }
+  @keyframes kenburns { from { transform: scale(1.08) } to { transform: scale(1) } }
+  .view-enter { animation: fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
+  .anim-fade { animation: fadeIn .25s ease both; }
+  .anim-scale { animation: scaleIn .35s cubic-bezier(.2,.8,.2,1) both; }
+  .anim-toast { animation: toastIn .35s cubic-bezier(.2,.8,.2,1) both; }
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+  .pop { animation: pop .4s ease; }
+  .kenburns { animation: kenburns 8s ease-out both; }
+  .reveal { opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .card-img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .group:hover .card-img { transform: scale(1.07); }
+  .drawer { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .backdrop { transition: opacity .3s ease; }
+  .btn-press:active { transform: scale(.96); }
+  .gold-line { background: linear-gradient(90deg, transparent, #b08d57, transparent); height:1px; }
+  .pattern { background-image: radial-gradient(#b08d5722 1px, transparent 1px); background-size: 18px 18px; }
+  input[type=range] { accent-color: #1c3a33; }
+  .skeleton { background: linear-gradient(90deg,#f2ece1 0,#faf6ef 50%,#f2ece1 100%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+  .bar { transition: height 1s cubic-bezier(.2,.8,.2,1); }
+  .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 64px); }
+  @media (min-width: 768px) { .pb-safe { padding-bottom: 0; } }
+</style>
+</head>
+<body class="min-h-screen antialiased">
+
+<!-- Top Strip -->
+<div id="topstrip" class="bg-emerald2-900 text-cream-100 text-[11px] sm:text-xs">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+    <span class="truncate flex items-center gap-1.5"><i data-lucide="truck" class="w-3.5 h-3.5 text-gold-300"></i> Free ongkir belanja min. 500rb • Pakai kode <b class="text-gold-300">SAKINAH10</b> ya!</span>
+    <span class="shrink-0 inline-flex items-center gap-1 rounded-full border border-gold-400/50 bg-gold-500/20 px-2.5 py-0.5 font-semibold text-gold-300">
+      <i data-lucide="sparkles" class="w-3 h-3"></i> Demo Prototype by NovaNext
+    </span>
+  </div>
+</div>
+
+<!-- Header -->
+<header id="header" class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-xl border-b border-stone-200/70 transition-shadow">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <button class="md:hidden p-2 -ml-2 rounded-full hover:bg-stone-100 btn-press" onclick="App.toggleMenu(true)" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <a href="#" onclick="App.go('home');return false" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-full bg-emerald2-800 text-gold-300 grid place-items-center font-serif text-lg">س</span>
+        <span class="font-serif text-2xl font-semibold tracking-tight text-emerald2-900">Sakinah<span class="text-gold-500">.</span></span>
+      </a>
+      <span class="hidden lg:inline-flex ml-2 items-center gap-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald2-800 text-gold-300 px-2.5 py-1"><i data-lucide="badge-check" class="w-3 h-3"></i>Demo Prototype by NovaNext</span>
+    </div>
+    <nav id="desktopNav" class="hidden md:flex items-center gap-1 text-sm font-medium"></nav>
+    <div class="flex items-center gap-0.5">
+      <button class="p-2.5 rounded-full hover:bg-stone-100 btn-press" onclick="App.openSearch()" aria-label="Cari"><i data-lucide="search" class="w-5 h-5"></i></button>
+      <button class="hidden sm:block relative p-2.5 rounded-full hover:bg-stone-100 btn-press" onclick="App.go('wishlist')" aria-label="Wishlist"><i data-lucide="heart" class="w-5 h-5"></i><span data-badge="wish" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-500 text-white text-[10px] font-bold grid place-items-center"></span></button>
+      <button class="relative p-2.5 rounded-full hover:bg-stone-100 btn-press" onclick="App.toggleCart(true)" aria-label="Keranjang"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span data-badge="cart" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald2-800 text-white text-[10px] font-bold grid place-items-center"></span></button>
+      <div class="relative" id="userWrap">
+        <button id="userBtn" class="flex items-center gap-2 p-1.5 sm:pl-1.5 sm:pr-3 rounded-full hover:bg-stone-100 btn-press" onclick="App.userMenu()"></button>
+        <div id="userDrop" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-2xl border border-stone-100 p-2 anim-scale origin-top-right"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="pb-safe min-h-[60vh]"></main>
+
+<footer id="footer" class="bg-emerald2-900 text-cream-100 pb-safe">
+  <div class="max-w-7xl mx-auto px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="font-serif text-3xl">Sakinah<span class="text-gold-400">.</span></div>
+      <p class="mt-3 text-sm text-cream-100/70 leading-relaxed">Outfit muslimah yang bikin kamu cantik & pede di setiap momen. Dibuat sepenuh hati, dijahit rapi sampai detail terkecil 🤍</p>
+      <div class="flex gap-2 mt-5">
+        <a class="w-9 h-9 grid place-items-center rounded-full border border-white/15 hover:bg-gold-500 hover:border-gold-500 transition" href="#" onclick="App.toast('Instagram (demo)','info');return false"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        <a class="w-9 h-9 grid place-items-center rounded-full border border-white/15 hover:bg-gold-500 hover:border-gold-500 transition" href="#" onclick="App.toast('Facebook (demo)','info');return false"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        <a class="w-9 h-9 grid place-items-center rounded-full border border-white/15 hover:bg-gold-500 hover:border-gold-500 transition" href="#" onclick="App.toast('YouTube (demo)','info');return false"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-semibold text-gold-300 mb-4">Belanja</h4>
+      <ul class="space-y-2 text-sm text-cream-100/70">
+        <li><a href="#" class="hover:text-white" onclick="App.shopCat('Jilbab');return false">Jilbab</a></li>
+        <li><a href="#" class="hover:text-white" onclick="App.shopCat('Gamis');return false">Gamis</a></li>
+        <li><a href="#" class="hover:text-white" onclick="App.shopCat('Mukena');return false">Mukena</a></li>
+        <li><a href="#" class="hover:text-white" onclick="App.go('shop');return false">Semua Produk</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold text-gold-300 mb-4">Bantuan</h4>
+      <ul class="space-y-2 text-sm text-cream-100/70">
+        <li>Cek Ukuran</li><li>Info Kirim & Tukar Barang</li><li>Cara Bayar</li><li>Chat Admin</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold text-gold-300 mb-4">Newsletter</h4>
+      <p class="text-sm text-cream-100/70 mb-3">Biar nggak ketinggalan koleksi baru & promo spesial, langsung ke inbox kamu.</p>
+      <form class="flex gap-2" onsubmit="event.preventDefault();App.toast('Makasih ya! Tunggu kabar promo dari kami 💌','success');this.reset()">
+        <input required type="email" placeholder="email@kamu.com" class="flex-1 min-w-0 rounded-full bg-white/10 border border-white/15 px-4 py-2.5 text-sm placeholder:text-white/40 focus:outline-none focus:border-gold-400">
+        <button class="rounded-full bg-gold-500 hover:bg-gold-600 px-4 text-sm font-semibold btn-press">Daftar</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-5 text-xs text-cream-100/50 flex flex-col sm:flex-row gap-2 justify-between">
+      <span>© 2026 Sakinah Moslem Wear. All rights reserved.</span>
+      <span class="text-gold-300">Demo Prototype by NovaNext</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile bottom nav -->
+<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-stone-200" style="padding-bottom: env(safe-area-inset-bottom)">
+  <div class="grid grid-cols-5 h-16 text-[10px] font-medium" id="bottomNavInner"></div>
+</nav>
+
+<!-- Mobile menu drawer -->
+<div id="menuDrawer" class="fixed inset-0 z-50 pointer-events-none">
+  <div class="backdrop absolute inset-0 bg-black/40 opacity-0" onclick="App.toggleMenu(false)"></div>
+  <aside class="drawer absolute left-0 top-0 bottom-0 w-[82%] max-w-xs bg-cream-50 -translate-x-full flex flex-col shadow-2xl">
+    <div class="p-5 flex items-center justify-between border-b border-stone-200">
+      <span class="font-serif text-2xl text-emerald2-900">Sakinah<span class="text-gold-500">.</span></span>
+      <button class="p-2 rounded-full hover:bg-stone-100" onclick="App.toggleMenu(false)"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="menuBody" class="flex-1 overflow-y-auto p-4"></div>
+    <div class="p-4 text-center">
+      <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald2-800 text-gold-300 px-3 py-1.5"><i data-lucide="sparkles" class="w-3 h-3"></i>Demo Prototype by NovaNext</span>
+    </div>
+  </aside>
+</div>
+
+<!-- Cart drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none">
+  <div class="backdrop absolute inset-0 bg-black/40 opacity-0" onclick="App.toggleCart(false)"></div>
+  <aside class="drawer absolute right-0 top-0 bottom-0 w-full sm:w-[420px] bg-white translate-x-full flex flex-col shadow-2xl">
+    <div class="p-5 flex items-center justify-between border-b border-stone-100">
+      <h3 class="font-serif text-2xl text-emerald2-900">Keranjang <span id="cartCountTitle" class="text-base font-sans text-stone-400"></span></h3>
+      <button class="p-2 rounded-full hover:bg-stone-100" onclick="App.toggleCart(false)"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="cartBody" class="flex-1 overflow-y-auto"></div>
+    <div id="cartFoot" class="border-t border-stone-100 p-5"></div>
+  </aside>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="fixed top-4 inset-x-0 z-[80] flex flex-col items-center gap-2 px-4 pointer-events-none"></div>
+
+<script>
+const App = (() => {
+  // ===================== Utilities =====================
+  const $ = s => document.querySelector(s);
+  const fmt = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+  const uid = p => p + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icons = () => window.lucide && lucide.createIcons();
+  const DB = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem('sakinah_' + k)); return v ?? d; } catch { return d; } },
+    set(k, v) { localStorage.setItem('sakinah_' + k, JSON.stringify(v)); }
+  };
+
+  // ===================== Mock Data =====================
+  // Foto muslimah Indonesia berjilbab & bergamis (Pexels)
+  // Foto model muslimah Indonesia — berjilbab, bergamis / abaya (Pexels)
+  // 0 hijab putih bordir, 1 hijab casual, 2 hijab glam, 3 hijab modern, 4 gamis marun, 5 gaun glam berdua,
+  // 6 abaya merah, 7 gamis taman, 8 gamis elegan NTB, 9 outfit Cirebon, 10 muslimah gaun biru, 11 gamis merah
+  const IMG_IDS = [36616118, 34471079, 19715834, 36073007, 36211836, 13252128, 9316569, 36172691, 10849512, 6670455, 36887517, 34471245];
+  const IMG_VERSION = 4;
+  const img = (i) => `https://images.pexels.com/photos/${IMG_IDS[i % IMG_IDS.length]}/pexels-photo-${IMG_IDS[i % IMG_IDS.length]}.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=700`;
+  const SIZES = { Jilbab: ['All Size'], Gamis: ['S', 'M', 'L', 'XL'], Mukena: ['Dewasa', 'Jumbo'] };
+  const SEED_PRODUCTS = [
+    ['Pashmina Silk Premium', 'Jilbab', 129000, 99000, 40, 0, 'Bestseller', ['#d8c3a5', '#1c3a33', '#8e7b6a', '#e8d5d0'], 'Pashmina silk yang jatuhnya cantik banget, lembut, dan ada kilau halusnya. Dipakai ke kantor oke, ke kondangan juga makin glowing ✨'],
+    ['Bergo Instan Jersey', 'Jilbab', 75000, null, 85, 1, '', ['#000000', '#f2ead9', '#7b8c7a'], 'Bergo instan andalan buat yang buru-buru. Bahannya adem, nggak nerawang, dan tinggal slup — nggak perlu jarum sama sekali!'],
+    ['Segi Empat Voal Motif', 'Jilbab', 89000, 69000, 60, 2, 'Promo', ['#c9a96e', '#a65e5e', '#5c6b73'], 'Voal premium motif floral yang manis. Gampang dibentuk, tegak di dahi, dan nggak licin pas dipakai seharian.'],
+    ['Khimar Syar\'i Ceruty', 'Jilbab', 159000, null, 25, 3, 'Baru', ['#2b2b2b', '#6b4f3a', '#e5dccb'], 'Khimar 2 layer bahan ceruty babydoll — panjang nutup dada, tapi tetap ringan dan flowy. Syar\'i tapi tetap stylish!'],
+    ['Gamis Zahra Ceruty Babydoll', 'Gamis', 459000, 389000, 18, 4, 'Bestseller', ['#1c3a33', '#c9a96e', '#8c6e6e'], 'Gamis flowy dengan detail renda di lengan yang bikin kamu kelihatan anggun banget. Bahannya ringan, jatuh, dan adem dipakai lama.'],
+    ['Gamis Kaftan Arabian Luxe', 'Gamis', 549000, null, 12, 5, 'Eksklusif', ['#14532d', '#b08d57', '#111111'], 'Kaftan vibes Timur Tengah dengan bordir emas yang mewah. Potongannya longgar, nyaman, dan auto jadi pusat perhatian.'],
+    ['Abaya Hitam Dubai Bordir', 'Gamis', 629000, 529000, 9, 6, 'Promo', ['#111111', '#2a2a3a'], 'Abaya hitam ala Dubai yang classy, dengan bordir tangan di lengan & bawahnya. Simpel tapi elegannya dapet banget.'],
+    ['Gamis Linen Daily Wear', 'Gamis', 329000, null, 30, 7, '', ['#e8dcc5', '#9caf88', '#c2a28a'], 'Gamis harian bahan linen yang adem dan nyerap keringat. Cocok buat kamu yang aktif — ngampus, ngantor, sampai jalan-jalan.'],
+    ['Mukena Bali Rayon Premium', 'Mukena', 249000, 199000, 50, 8, 'Bestseller', ['#ffffff', '#f5e6e8', '#e6efe9'], 'Mukena Bali rayon yang lembut banget di kulit. Adem, nggak gerah, bikin ibadah makin khusyuk dan nyaman.'],
+    ['Mukena Travel Parasut', 'Mukena', 179000, null, 70, 9, 'Baru', ['#1c3a33', '#6b7280', '#c9a96e'], 'Mukena travel super ringan + pouch mungil. Anti kusut, gampang dilipat, wajib banget ada di tas kamu.'],
+    ['Mukena Silk Renda Prancis', 'Mukena', 489000, null, 8, 10, 'Eksklusif', ['#fffaf0', '#f3e5d8'], 'Mukena silk dengan renda Prancis yang mewah. Cantik banget buat hantaran atau kado spesial untuk orang tersayang.'],
+    ['Set Gamis + Khimar Ramadhan', 'Gamis', 699000, 599000, 15, 11, 'Limited', ['#5b3a29', '#1c3a33', '#d6c3a3'], 'Satu set gamis + khimar yang udah senada, jadi nggak perlu pusing mix & match. Edisi Ramadhan, stoknya terbatas ya!']
+  ].map((p, i) => ({
+    id: 'p' + (i + 1), name: p[0], cat: p[1], price: p[2], sale: p[3], stock: p[4], img: img(p[5]), badge: p[6],
+    colors: p[7], sizes: SIZES[p[1]], desc: p[8], rating: +(4.5 + (i % 5) / 10).toFixed(1), sold: 120 + i * 47, createdAt: Date.now() - i * 86400000
+  }));
+
+  const SEED_USERS = [
+    { id: 'u1', name: 'Admin Sakinah', email: 'admin@demo.com', password: 'admin123', role: 'admin', phone: '081200000001', joined: '2025-01-10' },
+    { id: 'u2', name: 'Aisyah Putri', email: 'user@demo.com', password: '123456', role: 'customer', phone: '081234567890', address: 'Jl. Melati No. 12', city: 'Bandung', joined: '2025-06-02' },
+    { id: 'u3', name: 'Fatimah Azzahra', email: 'fatimah@mail.com', password: '123456', role: 'customer', phone: '081311112222', address: 'Jl. Kenanga 5', city: 'Jakarta', joined: '2025-08-14' },
+    { id: 'u4', name: 'Khadijah Nur', email: 'khadijah@mail.com', password: '123456', role: 'customer', phone: '085766667777', address: 'Jl. Mawar 9', city: 'Surabaya', joined: '2025-11-20' }
+  ];
+  const mkOrder = (u, items, daysAgo, status, pay) => {
+    const its = items.map(([pid, qty]) => { const p = SEED_PRODUCTS.find(x => x.id === pid); return { id: p.id, name: p.name, img: p.img, price: p.sale || p.price, qty, size: p.sizes[0], color: p.colors[0] }; });
+    const subtotal = its.reduce((s, i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 500000 ? 0 : 15000;
+    return { id: 'SKN-' + (10230 + daysAgo * 7), userId: u.id, customer: { name: u.name, phone: u.phone, address: u.address, city: u.city }, items: its, subtotal, discount: 0, shipping, total: subtotal + shipping, payment: pay, shippingMethod: 'Reguler', status, date: Date.now() - daysAgo * 86400000 };
+  };
+  const SEED_ORDERS = [
+    mkOrder(SEED_USERS[2], [['p5', 1], ['p1', 2]], 6, 'Selesai', 'Transfer Bank'),
+    mkOrder(SEED_USERS[3], [['p9', 2]], 5, 'Selesai', 'E-Wallet'),
+    mkOrder(SEED_USERS[1], [['p3', 3]], 4, 'Dikirim', 'QRIS'),
+    mkOrder(SEED_USERS[2], [['p7', 1]], 3, 'Diproses', 'Transfer Bank'),
+    mkOrder(SEED_USERS[3], [['p12', 1], ['p2', 1]], 1, 'Menunggu Pembayaran', 'COD'),
+    mkOrder(SEED_USERS[1], [['p6', 1]], 0, 'Diproses', 'E-Wallet')
+  ];
+
+  // ===================== State Engine =====================
+  const state = {
+    view: 'home',
+    products: DB.get('products', SEED_PRODUCTS),
+    users: DB.get('users', SEED_USERS),
+    orders: DB.get('orders', SEED_ORDERS),
+    cart: DB.get('cart', []),
+    wishlist: DB.get('wishlist', []),
+    user: DB.get('user', null),
+    voucher: DB.get('voucher', null),
+    filter: { cat: 'all', q: '', sort: 'popular', max: 800000 },
+    adminTab: 'overview', adminQ: '', orderFilter: 'Semua',
+    checkout: { shipping: 'Reguler', payment: 'Transfer Bank' },
+    pd: null // product detail temp
+  };
+  const save = (...keys) => keys.forEach(k => DB.set(k, state[k]));
+  const VOUCHERS = { SAKINAH10: { type: 'pct', v: 10, label: 'Diskon 10%' }, RAMADHAN50: { type: 'flat', v: 50000, label: 'Potongan Rp50rb' }, ONGKIRFREE: { type: 'ship', v: 0, label: 'Gratis Ongkir' } };
+  const SHIPPING = [
+    { name: 'Reguler', eta: '3-5 hari', cost: 15000, icon: 'truck' },
+    { name: 'Express', eta: '1-2 hari', cost: 30000, icon: 'zap' },
+    { name: 'Same Day', eta: 'Hari ini', cost: 45000, icon: 'rocket' }
+  ];
+  const PAYMENTS = [
+    { name: 'Transfer Bank', icon: 'landmark', sub: 'BCA, Mandiri, BSI' },
+    { name: 'E-Wallet', icon: 'wallet', sub: 'GoPay, OVO, DANA' },
+    { name: 'QRIS', icon: 'qr-code', sub: 'Scan semua aplikasi' },
+    { name: 'COD', icon: 'hand-coins', sub: 'Bayar di tempat' }
+  ];
+  const STATUS = {
+    'Menunggu Pembayaran': 'bg-amber-100 text-amber-700', 'Diproses': 'bg-sky-100 text-sky-700',
+    'Dikirim': 'bg-indigo-100 text-indigo-700', 'Selesai': 'bg-emerald-100 text-emerald-700', 'Dibatalkan': 'bg-rose-100 text-rose-700'
+  };
+
+  // ===================== Derived =====================
+  const prod = id => state.products.find(p => p.id === id);
+  const priceOf = p => p.sale || p.price;
+  const cartCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
+  const cartLines = () => state.cart.map(i => ({ ...i, p: prod(i.id) })).filter(i => i.p);
+  const subtotal = () => cartLines().reduce((s, i) => s + priceOf(i.p) * i.qty, 0);
+  const shipCost = () => {
+    const s = SHIPPING.find(x => x.name === state.checkout.shipping);
+    if (state.voucher === 'ONGKIRFREE') return 0;
+    if (s.name === 'Reguler' && subtotal() >= 500000) return 0;
+    return s.cost;
+  };
+  const discount = () => {
+    const v = VOUCHERS[state.voucher]; if (!v) return 0;
+    if (v.type === 'pct') return Math.round(subtotal() * v.v / 100);
+    if (v.type === 'flat') return Math.min(v.v, subtotal());
+    return 0;
+  };
+
+  // ===================== Toast / Modal / Confirm =====================
+  function toast(msg, type = 'success') {
+    const cfg = { success: ['check-circle-2', 'bg-emerald2-800 text-white', 'text-gold-300'], error: ['x-circle', 'bg-rose-600 text-white', 'text-white'], info: ['info', 'bg-white text-stone-800 border border-stone-200', 'text-gold-500'], warn: ['alert-triangle', 'bg-amber-500 text-white', 'text-white'] }[type];
+    const el = document.createElement('div');
+    el.className = `anim-toast pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-2xl max-w-sm w-full sm:w-auto text-sm font-medium ${cfg[1]}`;
+    el.innerHTML = `<i data-lucide="${cfg[0]}" class="w-5 h-5 shrink-0 ${cfg[2]}"></i><span class="flex-1">${msg}</span>`;
+    $('#toastRoot').appendChild(el); icons();
+    setTimeout(() => { el.style.transition = 'all .3s'; el.style.opacity = '0'; el.style.transform = 'translateY(-10px)'; setTimeout(() => el.remove(), 300); }, 2600);
+  }
+  function openModal(html, size = 'max-w-lg', opts = {}) {
+    const wrap = document.createElement('div');
+    wrap.className = 'modal fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4';
+    wrap.innerHTML = `<div class="anim-fade absolute inset-0 bg-black/50 backdrop-blur-sm" data-close></div>
+      <div class="anim-scale relative w-full ${size} bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
+        ${opts.noClose ? '' : `<button data-close class="absolute top-3 right-3 z-10 w-9 h-9 grid place-items-center rounded-full bg-white/90 hover:bg-stone-100 shadow-sm btn-press"><i data-lucide="x" class="w-4 h-4 pointer-events-none"></i></button>`}
+        ${html}
+      </div>`;
+    wrap.addEventListener('click', e => { if (e.target.hasAttribute('data-close') && !opts.noClose) closeModal(wrap); });
+    $('#modalRoot').appendChild(wrap); document.body.style.overflow = 'hidden'; icons();
+    return wrap;
+  }
+  function closeModal(el) {
+    const m = el || [...document.querySelectorAll('#modalRoot .modal')].pop(); if (!m) return;
+    m.style.transition = 'opacity .2s'; m.style.opacity = '0';
+    setTimeout(() => { m.remove(); if (!document.querySelector('#modalRoot .modal')) document.body.style.overflow = ''; }, 200);
+  }
+  function confirmDialog({ title, msg, ok = 'Oke, lanjut', danger = false, icon = 'help-circle', onOk }) {
+    const m = openModal(`<div class="p-6 sm:p-8 text-center">
+      <div class="mx-auto w-14 h-14 rounded-full grid place-items-center ${danger ? 'bg-rose-50 text-rose-600' : 'bg-cream-100 text-gold-600'}"><i data-lucide="${icon}" class="w-7 h-7"></i></div>
+      <h3 class="mt-4 text-xl font-bold">${title}</h3><p class="mt-2 text-sm text-stone-500">${msg}</p>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <button data-close class="py-3 rounded-full border border-stone-200 font-semibold hover:bg-stone-50 btn-press">Batal</button>
+        <button id="cfOk" class="py-3 rounded-full font-semibold text-white btn-press ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald2-800 hover:bg-emerald2-900'}">${ok}</button>
+      </div></div>`, 'max-w-sm');
+    m.querySelector('#cfOk').onclick = () => { closeModal(m); onOk && onOk(); };
+  }
+
+  // ===================== Navigation =====================
+  const NAV = [['home', 'Beranda', 'home'], ['shop', 'Belanja', 'store'], ['wishlist', 'Wishlist', 'heart'], ['orders', 'Pesanan', 'package']];
+  function go(view, opts = {}) {
+    if (view === 'admin' && state.user?.role !== 'admin') { toast('Eits, halaman ini khusus admin ya', 'error'); return openLogin(() => go('admin')); }
+    if ((view === 'orders' || view === 'checkout') && !state.user) { toast('Login dulu yuk, biar bisa lanjut 😊', 'info'); return openLogin(() => go(view)); }
+    if (view === 'checkout' && !state.cart.length) { toast('Keranjangmu masih kosong nih', 'warn'); return; }
+    state.view = view; toggleMenu(false); toggleCart(false); closeUserDrop();
+    render(); if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+  function shopCat(cat) { state.filter.cat = cat; go('shop'); }
+
+  function renderChrome() {
+    const v = state.view;
+    $('#desktopNav').innerHTML = NAV.map(([k, l]) => `<button onclick="App.go('${k}')" class="relative px-4 py-2 rounded-full transition ${v === k ? 'text-emerald2-900 bg-cream-100' : 'text-stone-600 hover:text-emerald2-900'}">${l}${v === k ? '<span class="absolute left-1/2 -translate-x-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-gold-500"></span>' : ''}</button>`).join('') +
+      (state.user?.role === 'admin' ? `<button onclick="App.go('admin')" class="ml-1 px-4 py-2 rounded-full flex items-center gap-1.5 ${v === 'admin' ? 'bg-emerald2-800 text-white' : 'bg-gold-500/10 text-gold-600 hover:bg-gold-500/20'}"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Admin</button>` : '');
+    const bn = [['home', 'Beranda', 'home'], ['shop', 'Belanja', 'store'], ['wishlist', 'Wishlist', 'heart'], ['cart', 'Keranjang', 'shopping-bag'], [state.user?.role === 'admin' ? 'admin' : 'orders', state.user?.role === 'admin' ? 'Admin' : 'Akun', state.user?.role === 'admin' ? 'layout-dashboard' : 'user']];
+    $('#bottomNavInner').innerHTML = bn.map(([k, l, ic]) => `<button onclick="${k === 'cart' ? 'App.toggleCart(true)' : (k === 'orders' && !state.user ? 'App.openLogin()' : `App.go('${k}')`)}" class="relative flex flex-col items-center justify-center gap-1 btn-press ${v === k ? 'text-emerald2-800' : 'text-stone-400'}">
+      ${v === k ? '<span class="absolute top-0 w-8 h-0.5 rounded-full bg-gold-500"></span>' : ''}
+      <span class="relative"><i data-lucide="${ic}" class="w-5 h-5"></i>${k === 'cart' ? '<span data-badge="cart" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-emerald2-800 text-white text-[9px] font-bold grid place-items-center"></span>' : ''}${k === 'wishlist' ? '<span data-badge="wish" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-gold-500 text-white text-[9px] font-bold grid place-items-center"></span>' : ''}</span>${l}</button>`).join('');
+    // user button
+    const u = state.user;
+    $('#userBtn').innerHTML = u ? `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white grid place-items-center text-sm font-bold">${esc(u.name[0])}</span><span class="hidden sm:block text-sm font-semibold max-w-[90px] truncate">${esc(u.name.split(' ')[0])}</span>`
+      : `<span class="w-8 h-8 rounded-full bg-stone-100 grid place-items-center"><i data-lucide="user" class="w-4 h-4"></i></span><span class="hidden sm:block text-sm font-semibold">Masuk</span>`;
+    // mobile menu
+    $('#menuBody').innerHTML = `
+      ${u ? `<div class="mb-4 p-4 rounded-2xl bg-emerald2-800 text-white flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-gold-500 grid place-items-center font-bold">${esc(u.name[0])}</span><div class="min-w-0"><div class="font-semibold truncate">${esc(u.name)}</div><div class="text-xs text-white/60 truncate">${esc(u.email)} • ${u.role}</div></div></div>`
+        : `<button onclick="App.toggleMenu(false);App.openLogin()" class="mb-4 w-full py-3 rounded-2xl bg-emerald2-800 text-white font-semibold flex items-center justify-center gap-2"><i data-lucide="log-in" class="w-4 h-4"></i>Masuk / Daftar</button>`}
+      <div class="space-y-1">${NAV.map(([k, l, ic]) => `<button onclick="App.go('${k}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl ${v === k ? 'bg-cream-100 text-emerald2-900 font-semibold' : 'hover:bg-stone-100'}"><i data-lucide="${ic}" class="w-5 h-5"></i>${l}</button>`).join('')}
+      ${u?.role === 'admin' ? `<button onclick="App.go('admin')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gold-500/10 text-gold-600 font-semibold"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Dashboard Admin</button>` : ''}</div>
+      <div class="gold-line my-5"></div>
+      <p class="px-4 text-xs uppercase tracking-widest text-stone-400 mb-2">Kategori</p>
+      ${['Jilbab', 'Gamis', 'Mukena'].map(c => `<button onclick="App.shopCat('${c}')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-stone-100">${c}<i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i></button>`).join('')}
+      ${u ? `<button onclick="App.logout()" class="mt-4 w-full flex items-center gap-3 px-4 py-3 rounded-xl text-rose-600 hover:bg-rose-50"><i data-lucide="log-out" class="w-5 h-5"></i>Keluar</button>` : ''}`;
+    const isAdmin = v === 'admin';
+    $('#footer').style.display = isAdmin ? 'none' : '';
+    updateBadges();
+  }
+  function updateBadges() {
+    const c = cartCount(), w = state.wishlist.length;
+    document.querySelectorAll('[data-badge="cart"]').forEach(b => { b.textContent = c; b.classList.toggle('hidden', !c); });
+    document.querySelectorAll('[data-badge="wish"]').forEach(b => { b.textContent = w; b.classList.toggle('hidden', !w); });
+  }
+  function bumpBadge(kind) { document.querySelectorAll(`[data-badge="${kind}"]`).forEach(b => { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); }
+
+  function toggleMenu(open) { drawer('#menuDrawer', open, '-translate-x-full'); }
+  function toggleCart(open) { if (open) renderCart(); drawer('#cartDrawer', open, 'translate-x-full'); }
+  function drawer(sel, open, hidden) {
+    const d = $(sel), bd = d.querySelector('.backdrop'), panel = d.querySelector('aside');
+    d.classList.toggle('pointer-events-none', !open);
+    bd.classList.toggle('opacity-0', !open); panel.classList.toggle(hidden, !open);
+    document.body.style.overflow = open ? 'hidden' : (document.querySelector('#modalRoot .modal') ? 'hidden' : '');
+  }
+  function userMenu() {
+    if (!state.user) return openLogin();
+    const d = $('#userDrop'), u = state.user;
+    d.innerHTML = `<div class="px-3 py-3 border-b border-stone-100 mb-1"><div class="font-semibold truncate">${esc(u.name)}</div><div class="text-xs text-stone-500 truncate">${esc(u.email)}</div><span class="mt-2 inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-gold-500/15 text-gold-600' : 'bg-emerald-50 text-emerald-700'}">${u.role}</span></div>
+      ${u.role === 'admin' ? `<button onclick="App.go('admin')" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm rounded-xl hover:bg-stone-50"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Dashboard Admin</button>` : ''}
+      <button onclick="App.go('orders')" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm rounded-xl hover:bg-stone-50"><i data-lucide="package" class="w-4 h-4"></i>Pesanan Saya</button>
+      <button onclick="App.go('wishlist')" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm rounded-xl hover:bg-stone-50"><i data-lucide="heart" class="w-4 h-4"></i>Wishlist</button>
+      <button onclick="App.logout()" class="w-full flex items-center gap-2 px-3 py-2.5 text-sm rounded-xl text-rose-600 hover:bg-rose-50"><i data-lucide="log-out" class="w-4 h-4"></i>Keluar</button>`;
+    d.classList.toggle('hidden'); icons();
+  }
+  function closeUserDrop() { $('#userDrop').classList.add('hidden'); }
+  document.addEventListener('click', e => { if (!e.target.closest('#userWrap')) closeUserDrop(); });
+
+  // ===================== Components =====================
+  const stars = r => `<span class="inline-flex items-center gap-0.5 text-gold-500"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span><span class="text-xs font-semibold">${r}</span>`;
+  const priceTag = (p, big) => p.sale
+    ? `<span class="${big ? 'text-3xl' : 'text-base'} font-bold text-emerald2-900">${fmt(p.sale)}</span> <span class="${big ? 'text-base' : 'text-xs'} line-through text-stone-400">${fmt(p.price)}</span> <span class="${big ? 'text-sm' : 'text-[10px]'} font-bold text-rose-600">-${Math.round((1 - p.sale / p.price) * 100)}%</span>`
+    : `<span class="${big ? 'text-3xl' : 'text-base'} font-bold text-emerald2-900">${fmt(p.price)}</span>`;
+  function card(p, i = 0) {
+    const w = state.wishlist.includes(p.id);
+    return `<article class="group reveal" style="transition-delay:${(i % 4) * 70}ms">
+      <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-cream-100 cursor-pointer" onclick="App.openProduct('${p.id}')">
+        <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" class="card-img w-full h-full object-cover" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/34471079/pexels-photo-34471079.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=700'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+        ${p.badge ? `<span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${p.badge === 'Promo' ? 'bg-rose-600 text-white' : p.badge === 'Baru' ? 'bg-white text-emerald2-900' : 'bg-emerald2-800 text-gold-300'}">${esc(p.badge)}</span>` : ''}
+        ${p.stock <= 0 ? '<span class="absolute inset-0 grid place-items-center bg-white/60 font-bold text-stone-700">Stok Habis</span>' : p.stock < 10 ? `<span class="absolute bottom-3 left-3 text-[10px] font-semibold px-2 py-1 rounded-full bg-amber-500 text-white">Sisa ${p.stock}</span>` : ''}
+        <button onclick="event.stopPropagation();App.toggleWish('${p.id}',this)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center shadow-sm hover:scale-110 transition btn-press" aria-label="Wishlist"><i data-lucide="heart" class="w-4 h-4 ${w ? 'fill-rose-500 text-rose-500' : ''}"></i></button>
+        <button onclick="event.stopPropagation();App.quickAdd('${p.id}')" class="absolute bottom-3 right-3 sm:inset-x-3 sm:right-3 sm:bottom-3 sm:translate-y-16 sm:group-hover:translate-y-0 transition duration-300 w-10 h-10 sm:w-auto sm:h-auto sm:py-2.5 rounded-full bg-emerald2-800 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg btn-press" aria-label="Tambah"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span class="hidden sm:inline">Tambah ke Keranjang</span></button>
+      </div>
+      <div class="pt-3 px-0.5">
+        <div class="flex items-center justify-between text-[11px] text-stone-500"><span class="uppercase tracking-wider">${p.cat}</span><span class="flex items-center gap-1">${stars(p.rating)}<span class="text-stone-400">(${p.sold})</span></span></div>
+        <h3 class="mt-1 font-semibold text-sm sm:text-[15px] leading-snug line-clamp-1 cursor-pointer hover:text-gold-600" onclick="App.openProduct('${p.id}')">${esc(p.name)}</h3>
+        <div class="mt-1 flex flex-wrap items-baseline gap-x-1.5">${priceTag(p)}</div>
+        <div class="mt-2 flex gap-1">${p.colors.slice(0, 4).map(c => `<span class="w-3.5 h-3.5 rounded-full border border-stone-200" style="background:${c}"></span>`).join('')}</div>
+      </div>
+    </article>`;
+  }
+  const sectionHead = (eyebrow, title, action) => `<div class="flex items-end justify-between gap-4 mb-8 reveal">
+      <div><p class="text-xs uppercase tracking-[.25em] text-gold-500 font-semibold">${eyebrow}</p><h2 class="font-serif text-3xl sm:text-4xl text-emerald2-900 mt-2">${title}</h2></div>${action || ''}</div>`;
+  const empty = (icon, title, sub, btn) => `<div class="text-center py-20 view-enter"><div class="mx-auto w-20 h-20 rounded-full bg-cream-100 grid place-items-center text-gold-500 floaty"><i data-lucide="${icon}" class="w-9 h-9"></i></div><h3 class="mt-5 font-serif text-2xl text-emerald2-900">${title}</h3><p class="mt-2 text-sm text-stone-500">${sub}</p>${btn || ''}</div>`;
+
+  // ===================== Views =====================
+  const views = {};
+  views.home = () => {
+    const best = [...state.products].sort((a, b) => b.sold - a.sold).slice(0, 8);
+    const sale = state.products.filter(p => p.sale).slice(0, 4);
+    return `<div class="view-enter">
+    <section class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 pt-6 sm:pt-10 pb-12 grid lg:grid-cols-2 gap-10 items-center">
+        <div class="order-2 lg:order-1">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold text-gold-600 bg-gold-500/10 rounded-full px-3 py-1.5"><i data-lucide="moon-star" class="w-3.5 h-3.5"></i>New Collection • Ramadhan 2026</span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-emerald2-900 mt-5">Tampil <em class="text-gold-500">anggun</em>, tetap nyaman seharian.</h1>
+          <p class="mt-5 text-stone-600 max-w-lg leading-relaxed">Dari jilbab, gamis, sampai mukena — semuanya pakai bahan adem pilihan dengan potongan syar'i yang tetap kekinian. Siap nemenin kamu ngantor, kondangan, sampai bukber bareng bestie!</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button onclick="App.go('shop')" class="group px-7 py-3.5 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold flex items-center gap-2 shadow-xl shadow-emerald2-800/20 btn-press">Yuk, Belanja <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i></button>
+            <button onclick="App.shopCat('Gamis')" class="px-7 py-3.5 rounded-full border border-emerald2-800/20 hover:border-emerald2-800 font-semibold btn-press">Intip Gamis</button>
+          </div>
+          <div class="mt-10 flex gap-8">
+            <div><div class="font-serif text-3xl text-emerald2-900">25rb+</div><div class="text-xs text-stone-500">Customer happy</div></div>
+            <div><div class="font-serif text-3xl text-emerald2-900">4.9</div><div class="text-xs text-stone-500">Rating dari kalian</div></div>
+            <div><div class="font-serif text-3xl text-emerald2-900">100%</div><div class="text-xs text-stone-500">Bahan premium</div></div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 relative">
+          <div class="absolute -top-6 -right-6 w-40 h-40 rounded-full bg-gold-300/30 blur-3xl"></div>
+          <div class="grid grid-cols-5 gap-3 sm:gap-4">
+            <div class="col-span-3 aspect-[3/4] rounded-[2rem] overflow-hidden shadow-2xl"><img src="${img(4)}" class="kenburns w-full h-full object-cover object-top" alt="Model gamis Sakinah"></div>
+            <div class="col-span-2 flex flex-col gap-3 sm:gap-4 pt-10">
+              <div class="aspect-[3/4] rounded-[1.5rem] overflow-hidden shadow-xl"><img src="${img(6)}" class="w-full h-full object-cover object-top" alt="Model abaya"></div>
+              <div class="rounded-[1.5rem] bg-emerald2-800 text-white p-4 floaty"><div class="text-gold-300 text-xs">Diskon sampai</div><div class="font-serif text-3xl">30%</div><div class="text-[11px] text-white/60">buat koleksi pilihan</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-stone-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+        ${[['truck', 'Free Ongkir', 'Belanja min. 500rb'], ['refresh-ccw', 'Bisa Tukar 7 Hari', 'Gak pas? Tukar aja'], ['shield-check', 'Bayar Aman', 'Banyak pilihan metode'], ['headphones', 'Admin Fast Respon', 'Siap bantu kapan aja']].map(([ic, t, s]) => `<div class="flex items-center gap-3 reveal"><span class="w-11 h-11 shrink-0 rounded-full bg-cream-100 text-gold-600 grid place-items-center"><i data-lucide="${ic}" class="w-5 h-5"></i></span><div><div class="text-sm font-semibold">${t}</div><div class="text-xs text-stone-500">${s}</div></div></div>`).join('')}
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-16">
+      ${sectionHead('Kategori', 'Hari ini mau tampil kayak gimana?')}
+      <div class="grid grid-cols-3 gap-3 sm:gap-6">
+        ${[['Jilbab', 0, 'Pashmina, bergo, khimar'], ['Gamis', 11, 'Abaya, kaftan, daily'], ['Mukena', 8, 'Bali, travel, silk']].map(([c, i, s], k) => `<button onclick="App.shopCat('${c}')" class="group reveal relative aspect-[3/4] sm:aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden text-left" style="transition-delay:${k * 100}ms">
+          <img src="${img(i)}" class="card-img absolute inset-0 w-full h-full object-cover" alt="${c}">
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald2-900/90 via-emerald2-900/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-3 sm:p-6 text-white"><div class="font-serif text-xl sm:text-3xl">${c}</div><div class="hidden sm:block text-sm text-white/70 mt-1">${s}</div>
+          <div class="mt-2 sm:mt-3 inline-flex items-center gap-1 text-xs sm:text-sm text-gold-300">${state.products.filter(p => p.cat === c).length} produk <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:rotate-45 transition"></i></div></div>
+        </button>`).join('')}
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 pb-16">
+      ${sectionHead('Best Seller', 'Lagi banyak dicari, nih!', `<button onclick="App.go('shop')" class="hidden sm:flex items-center gap-1 text-sm font-semibold text-emerald2-800 hover:text-gold-600">Lihat semua <i data-lucide="arrow-right" class="w-4 h-4"></i></button>`)}
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6">${best.map(card).join('')}</div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 pb-16">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-emerald2-800 text-white pattern">
+        <div class="grid md:grid-cols-2 items-center">
+          <div class="p-8 sm:p-12">
+            <p class="text-gold-300 text-xs uppercase tracking-[.25em] font-semibold">Promo Spesial</p>
+            <h3 class="font-serif text-3xl sm:text-5xl mt-3 leading-tight">Diskon 10% buat order pertamamu!</h3>
+            <p class="mt-4 text-white/70">Tinggal masukin kodenya di keranjang, harganya langsung kepotong deh 😉</p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button onclick="navigator.clipboard?.writeText('SAKINAH10');App.toast('Kode SAKINAH10 udah dicopy, tinggal paste!','success')" class="px-5 py-3 rounded-full border-2 border-dashed border-gold-400 font-mono font-bold tracking-widest text-gold-300 hover:bg-gold-500/10 btn-press flex items-center gap-2">SAKINAH10 <i data-lucide="copy" class="w-4 h-4"></i></button>
+              <button onclick="App.go('shop')" class="px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-600 font-semibold btn-press">Belanja</button>
+            </div>
+          </div>
+          <div class="hidden md:block h-full min-h-[340px] relative"><img src="${img(10)}" class="absolute inset-0 w-full h-full object-cover" alt=""><div class="absolute inset-0 bg-gradient-to-r from-emerald2-800 to-transparent"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 pb-16">
+      ${sectionHead('Flash Sale', 'Buruan, sebelum kehabisan!', `<div id="countdown" class="flex gap-1.5 font-mono text-sm"></div>`)}
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6">${sale.map(card).join('')}</div>
+    </section>
+
+    <section class="bg-cream-100/70 py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        ${sectionHead('Testimoni', 'Kata mereka yang udah coba')}
+        <div class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 md:mx-0 md:px-0">
+          ${[['Nadia R.', 'Jakarta', 'Sumpah pashminanya lembut banget, jatuhnya cantik! Kemarin order Senin, Selasa udah sampai. Seneng deh 🥰'], ['Siti M.', 'Yogyakarta', 'Gamis Zahra jadi andalan aku tiap kondangan. Jahitannya rapi, ukurannya pas sama size chart. Auto dipuji temen-temen!'], ['Rahma A.', 'Makassar', 'Mukena Bali-nya adem dan wangi. Udah repeat order 3x buat kado keluarga, semuanya suka. Recommended!']].map(([n, c, t], i) => `<div class="reveal snap-center shrink-0 w-[85%] md:w-auto bg-white rounded-3xl p-6 shadow-sm border border-stone-100" style="transition-delay:${i * 100}ms">
+            <div class="flex text-gold-500">${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(5)}</div>
+            <p class="mt-4 text-stone-600 leading-relaxed">"${t}"</p>
+            <div class="mt-5 flex items-center gap-3"><img src="${img([3, 1, 9][i])}" class="w-10 h-10 rounded-full object-cover" alt=""><div><div class="font-semibold text-sm">${n}</div><div class="text-xs text-stone-500">${c}</div></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+    </div>`;
+  };
+
+  views.shop = () => {
+    const f = state.filter;
+    return `<div class="view-enter max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div><p class="text-xs uppercase tracking-[.25em] text-gold-500 font-semibold">Katalog</p><h1 class="font-serif text-4xl text-emerald2-900 mt-1">${f.cat === 'all' ? 'Semua Produk' : f.cat}</h1></div>
+        <div class="flex gap-2">
+          <div class="relative flex-1 sm:w-64"><i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i><input id="shopQ" value="${esc(f.q)}" oninput="App.setFilter('q',this.value)" placeholder="Cari produk..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400"></div>
+          <select onchange="App.setFilter('sort',this.value)" class="rounded-full border border-stone-200 bg-white px-4 py-2.5 text-sm focus:outline-none">
+            ${[['popular', 'Terpopuler'], ['new', 'Terbaru'], ['low', 'Harga Terendah'], ['high', 'Harga Tertinggi'], ['rating', 'Rating']].map(([v, l]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-center gap-4 mb-8 p-3 sm:p-4 rounded-2xl bg-white border border-stone-100">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar">
+          ${['all', 'Jilbab', 'Gamis', 'Mukena'].map(c => `<button onclick="App.setFilter('cat','${c}')" class="shrink-0 px-5 py-2 rounded-full text-sm font-semibold transition btn-press ${f.cat === c ? 'bg-emerald2-800 text-white shadow-md' : 'bg-cream-100 text-stone-600 hover:bg-cream-200'}">${c === 'all' ? 'Semua' : c}</button>`).join('')}
+        </div>
+        <div class="md:ml-auto flex items-center gap-3 text-sm">
+          <span class="text-stone-500 shrink-0">Maks:</span>
+          <input type="range" min="50000" max="800000" step="10000" value="${f.max}" oninput="App.setFilter('max',+this.value);document.getElementById('maxLbl').textContent=App.fmt(+this.value)" class="flex-1 md:w-40">
+          <span id="maxLbl" class="font-semibold w-24 text-right">${fmt(f.max)}</span>
+        </div>
+      </div>
+      <div id="shopGrid"></div>
+    </div>`;
+  };
+  function filtered() {
+    const f = state.filter;
+    let list = state.products.filter(p => (f.cat === 'all' || p.cat === f.cat) && priceOf(p) <= f.max && (p.name + p.cat + p.desc).toLowerCase().includes(f.q.toLowerCase()));
+    const s = { popular: (a, b) => b.sold - a.sold, new: (a, b) => b.createdAt - a.createdAt, low: (a, b) => priceOf(a) - priceOf(b), high: (a, b) => priceOf(b) - priceOf(a), rating: (a, b) => b.rating - a.rating }[f.sort];
+    return list.sort(s);
+  }
+  function renderShopGrid() {
+    const g = $('#shopGrid'); if (!g) return;
+    const list = filtered();
+    g.innerHTML = list.length ? `<p class="text-sm text-stone-500 mb-4">Ada <b>${list.length}</b> produk buat kamu</p><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6">${list.map(card).join('')}</div>`
+      : empty('search-x', 'Yah, produknya nggak ketemu', 'Coba ganti kata kunci atau filternya ya.', `<button onclick="App.resetFilter()" class="mt-6 px-6 py-3 rounded-full bg-emerald2-800 text-white font-semibold btn-press">Reset Filter</button>`);
+    icons(); reveal();
+  }
+  let qT;
+  function setFilter(k, v) {
+    state.filter[k] = v;
+    if (k === 'cat') { render(); return; }
+    clearTimeout(qT); qT = setTimeout(renderShopGrid, k === 'q' ? 200 : 60);
+  }
+  function resetFilter() { state.filter = { cat: 'all', q: '', sort: 'popular', max: 800000 }; render(); }
+
+  views.wishlist = () => {
+    const list = state.wishlist.map(prod).filter(Boolean);
+    return `<div class="view-enter max-w-7xl mx-auto px-4 py-8">
+      <p class="text-xs uppercase tracking-[.25em] text-gold-500 font-semibold">Favorit</p>
+      <h1 class="font-serif text-4xl text-emerald2-900 mt-1 mb-8">Wishlist Saya</h1>
+      ${list.length ? `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6">${list.map(card).join('')}</div>`
+        : empty('heart', 'Wishlist kamu masih kosong', 'Tap ikon ❤ di produk yang kamu suka, biar gampang dicari lagi nanti.', `<button onclick="App.go('shop')" class="mt-6 px-6 py-3 rounded-full bg-emerald2-800 text-white font-semibold btn-press">Jelajahi Produk</button>`)}
+    </div>`;
+  };
+
+  views.checkout = () => {
+    const u = state.user, lines = cartLines(), c = state.checkout;
+    const inp = (id, label, val, type = 'text', full) => `<label class="${full ? 'sm:col-span-2' : ''} block"><span class="text-xs font-semibold text-stone-500">${label}</span><input required id="${id}" type="${type}" value="${esc(val || '')}" class="mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400"></label>`;
+    return `<div class="view-enter max-w-6xl mx-auto px-4 py-8">
+      <button onclick="App.go('shop')" class="text-sm text-stone-500 hover:text-emerald2-800 flex items-center gap-1 mb-3"><i data-lucide="arrow-left" class="w-4 h-4"></i>Lanjut belanja</button>
+      <h1 class="font-serif text-4xl text-emerald2-900 mb-2">Checkout</h1>
+      <div class="flex items-center gap-2 text-xs text-stone-500 mb-8">${['Keranjang', 'Pengiriman', 'Pembayaran', 'Selesai'].map((s, i) => `<span class="flex items-center gap-1.5 ${i < 3 ? 'text-emerald2-800 font-semibold' : ''}"><span class="w-5 h-5 rounded-full grid place-items-center text-[10px] ${i < 3 ? 'bg-emerald2-800 text-white' : 'bg-stone-200'}">${i + 1}</span><span class="hidden sm:inline">${s}</span></span>${i < 3 ? '<span class="flex-1 max-w-[40px] h-px bg-stone-300"></span>' : ''}`).join('')}</div>
+      <form id="coForm" onsubmit="event.preventDefault();App.placeOrder()" class="grid lg:grid-cols-[1fr_380px] gap-8">
+        <div class="space-y-6">
+          <section class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-100">
+            <h2 class="font-semibold flex items-center gap-2 mb-4"><i data-lucide="map-pin" class="w-5 h-5 text-gold-500"></i>Alamat Pengiriman</h2>
+            <div class="grid sm:grid-cols-2 gap-4">${inp('coName', 'Nama Penerima', u.name)}${inp('coPhone', 'No. HP', u.phone, 'tel')}${inp('coAddr', 'Alamat Lengkap', u.address, 'text', true)}${inp('coCity', 'Kota', u.city)}${inp('coZip', 'Kode Pos', u.zip || '40115')}</div>
+            <label class="block mt-4"><span class="text-xs font-semibold text-stone-500">Catatan (opsional)</span><textarea id="coNote" rows="2" class="mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/40" placeholder="Contoh: titip di satpam"></textarea></label>
+          </section>
+          <section class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-100">
+            <h2 class="font-semibold flex items-center gap-2 mb-4"><i data-lucide="truck" class="w-5 h-5 text-gold-500"></i>Metode Pengiriman</h2>
+            <div class="grid sm:grid-cols-3 gap-3">${SHIPPING.map(s => `<button type="button" onclick="App.setCo('shipping','${s.name}')" class="text-left p-4 rounded-2xl border-2 transition btn-press ${c.shipping === s.name ? 'border-emerald2-800 bg-cream-50' : 'border-stone-100 hover:border-stone-300'}">
+              <div class="flex items-center justify-between"><i data-lucide="${s.icon}" class="w-5 h-5 text-gold-600"></i>${c.shipping === s.name ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald2-800"></i>' : ''}</div>
+              <div class="mt-2 font-semibold text-sm">${s.name}</div><div class="text-xs text-stone-500">${s.eta}</div><div class="text-sm font-bold mt-1">${s.name === 'Reguler' && subtotal() >= 500000 ? '<span class="text-emerald-600">GRATIS</span>' : fmt(s.cost)}</div></button>`).join('')}</div>
+          </section>
+          <section class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-100">
+            <h2 class="font-semibold flex items-center gap-2 mb-4"><i data-lucide="credit-card" class="w-5 h-5 text-gold-500"></i>Metode Pembayaran</h2>
+            <div class="grid sm:grid-cols-2 gap-3">${PAYMENTS.map(p => `<button type="button" onclick="App.setCo('payment','${p.name}')" class="flex items-center gap-3 text-left p-4 rounded-2xl border-2 transition btn-press ${c.payment === p.name ? 'border-emerald2-800 bg-cream-50' : 'border-stone-100 hover:border-stone-300'}">
+              <span class="w-10 h-10 rounded-xl bg-cream-100 grid place-items-center text-gold-600"><i data-lucide="${p.icon}" class="w-5 h-5"></i></span><span class="flex-1"><span class="block font-semibold text-sm">${p.name}</span><span class="block text-xs text-stone-500">${p.sub}</span></span>
+              <span class="w-5 h-5 rounded-full border-2 grid place-items-center ${c.payment === p.name ? 'border-emerald2-800' : 'border-stone-300'}">${c.payment === p.name ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald2-800"></span>' : ''}</span></button>`).join('')}</div>
+          </section>
+        </div>
+        <aside class="lg:sticky lg:top-24 h-fit bg-white rounded-3xl p-5 sm:p-6 border border-stone-100">
+          <h2 class="font-semibold mb-4">Ringkasan Pesanan</h2>
+          <div class="space-y-3 max-h-64 overflow-y-auto pr-1">${lines.map(l => `<div class="flex gap-3"><div class="relative"><img src="${esc(l.p.img)}" class="w-14 h-16 rounded-lg object-cover" alt=""><span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald2-800 text-white text-[10px] grid place-items-center font-bold">${l.qty}</span></div><div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${esc(l.p.name)}</div><div class="text-xs text-stone-500 flex items-center gap-1">${l.size} • <span class="w-3 h-3 rounded-full inline-block border" style="background:${l.color}"></span></div></div><div class="text-sm font-semibold">${fmt(priceOf(l.p) * l.qty)}</div></div>`).join('')}</div>
+          ${summaryBlock()}
+          <button class="mt-5 w-full py-4 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold flex items-center justify-center gap-2 shadow-xl shadow-emerald2-800/20 btn-press"><i data-lucide="lock" class="w-4 h-4"></i>Bayar ${fmt(subtotal() - discount() + shipCost())}</button>
+          <p class="mt-3 text-[11px] text-center text-stone-400">Tenang, ini cuma simulasi — nggak ada transaksi beneran kok.</p>
+        </aside>
+      </form>
+    </div>`;
+  };
+  function summaryBlock() {
+    const v = VOUCHERS[state.voucher];
+    return `<div class="mt-5 pt-5 border-t border-dashed border-stone-200 space-y-2 text-sm">
+      <div class="flex justify-between"><span class="text-stone-500">Subtotal</span><span>${fmt(subtotal())}</span></div>
+      ${discount() ? `<div class="flex justify-between text-emerald-600"><span>Voucher ${state.voucher}</span><span>-${fmt(discount())}</span></div>` : ''}
+      <div class="flex justify-between"><span class="text-stone-500">Ongkir (${state.checkout.shipping})</span><span>${shipCost() ? fmt(shipCost()) : '<span class="text-emerald-600 font-semibold">Gratis</span>'}</span></div>
+      ${v && v.type === 'ship' ? `<div class="text-xs text-emerald-600">Voucher ${state.voucher} aktif</div>` : ''}
+      <div class="flex justify-between text-lg font-bold pt-2 border-t border-stone-100"><span>Total</span><span class="text-emerald2-900">${fmt(subtotal() - discount() + shipCost())}</span></div>
+    </div>`;
+  }
+  function setCo(k, v) {
+    // keep typed form values
+    const keep = ['coName', 'coPhone', 'coAddr', 'coCity', 'coZip', 'coNote'].reduce((o, id) => (o[id] = $('#' + id)?.value, o), {});
+    state.checkout[k] = v; render(); window.scrollTo(window.scrollX, window.scrollY);
+    Object.entries(keep).forEach(([id, val]) => { if ($('#' + id) && val != null) $('#' + id).value = val; });
+    toast(`${k === 'shipping' ? 'Pengiriman' : 'Pembayaran'}: ${v}`, 'info');
+  }
+
+  views.orders = () => {
+    const u = state.user;
+    const mine = state.orders.filter(o => o.userId === u.id).sort((a, b) => b.date - a.date);
+    return `<div class="view-enter max-w-4xl mx-auto px-4 py-8">
+      <div class="flex items-center gap-4 p-5 rounded-3xl bg-emerald2-800 text-white mb-8 pattern">
+        <span class="w-14 h-14 rounded-full bg-gold-500 grid place-items-center text-xl font-bold">${esc(u.name[0])}</span>
+        <div class="flex-1 min-w-0"><div class="font-serif text-2xl truncate">Hai, ${esc(u.name.split(' ')[0])}! 👋</div><div class="text-sm text-white/60 truncate">${esc(u.email)}</div></div>
+        <button onclick="App.logout()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-sm hover:bg-white/10"><i data-lucide="log-out" class="w-4 h-4"></i>Keluar</button>
+      </div>
+      <h1 class="font-serif text-3xl text-emerald2-900 mb-6">Pesanan Kamu</h1>
+      ${mine.length ? `<div class="space-y-4">${mine.map((o, i) => `<div class="reveal bg-white rounded-3xl border border-stone-100 p-5" style="transition-delay:${i * 60}ms">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-100">
+          <div><div class="font-semibold">${o.id}</div><div class="text-xs text-stone-500">${new Date(o.date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} • ${o.payment}</div></div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full ${STATUS[o.status]}">${o.status}</span>
+        </div>
+        <div class="py-4 space-y-3">${o.items.map(it => `<div class="flex gap-3 items-center"><img src="${esc(it.img)}" class="w-12 h-14 rounded-lg object-cover" alt=""><div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${esc(it.name)}</div><div class="text-xs text-stone-500">${it.qty} × ${fmt(it.price)} • ${it.size}</div></div></div>`).join('')}</div>
+        ${orderTrack(o)}
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+          <div class="text-sm">Total: <b class="text-emerald2-900 text-base">${fmt(o.total)}</b></div>
+          <div class="flex gap-2">
+            ${o.status === 'Menunggu Pembayaran' ? `<button onclick="App.cancelOrder('${o.id}')" class="px-4 py-2 rounded-full border border-stone-200 text-sm font-semibold hover:bg-stone-50 btn-press">Batalkan</button><button onclick="App.payOrder('${o.id}')" class="px-4 py-2 rounded-full bg-emerald2-800 text-white text-sm font-semibold btn-press">Bayar Sekarang</button>` : ''}
+            ${o.status === 'Dikirim' ? `<button onclick="App.completeOrder('${o.id}')" class="px-4 py-2 rounded-full bg-emerald2-800 text-white text-sm font-semibold btn-press">Pesanan Diterima</button>` : ''}
+            ${o.status === 'Selesai' ? `<button onclick="App.reorder('${o.id}')" class="px-4 py-2 rounded-full border border-emerald2-800 text-emerald2-800 text-sm font-semibold btn-press flex items-center gap-1"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>Beli Lagi</button>` : ''}
+          </div>
+        </div>
+      </div>`).join('')}</div>` : empty('package-open', 'Belum ada pesanan nih', 'Yuk, cari outfit favoritmu dulu!', `<button onclick="App.go('shop')" class="mt-6 px-6 py-3 rounded-full bg-emerald2-800 text-white font-semibold btn-press">Mulai Belanja</button>`)}
+    </div>`;
+  };
+  function orderTrack(o) {
+    if (o.status === 'Dibatalkan') return '';
+    const steps = ['Menunggu Pembayaran', 'Diproses', 'Dikirim', 'Selesai'], idx = steps.indexOf(o.status);
+    return `<div class="flex items-center gap-1 pb-4">${steps.map((s, i) => `<div class="flex-1"><div class="h-1.5 rounded-full ${i <= idx ? 'bg-emerald2-800' : 'bg-stone-200'}"></div><div class="mt-1.5 text-[10px] ${i <= idx ? 'text-emerald2-800 font-semibold' : 'text-stone-400'}">${s.replace('Menunggu ', '')}</div></div>`).join('')}</div>`;
+  }
+
+  // ===================== Admin =====================
+  views.admin = () => {
+    const tabs = [['overview', 'Ringkasan', 'layout-dashboard'], ['products', 'Produk', 'shirt'], ['orders', 'Pesanan', 'receipt'], ['customers', 'Pelanggan', 'users']];
+    const t = state.adminTab;
+    return `<div class="view-enter max-w-7xl mx-auto px-4 py-6 lg:py-8 lg:grid lg:grid-cols-[230px_1fr] gap-8">
+      <aside class="lg:sticky lg:top-24 h-fit mb-6 lg:mb-0">
+        <div class="hidden lg:block p-5 rounded-3xl bg-emerald2-800 text-white mb-4 pattern">
+          <div class="text-xs text-gold-300 uppercase tracking-widest">Admin Panel</div>
+          <div class="font-serif text-2xl mt-1">Sakinah<span class="text-gold-400">.</span></div>
+          <div class="text-xs text-white/60 mt-1">${esc(state.user.name)}</div>
+        </div>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar bg-white lg:bg-transparent rounded-2xl p-1 lg:p-0 border lg:border-0 border-stone-100">
+          ${tabs.map(([k, l, ic]) => `<button onclick="App.adminTab('${k}')" class="shrink-0 flex items-center gap-2.5 px-4 py-2.5 lg:py-3 rounded-xl text-sm font-medium transition ${t === k ? 'bg-emerald2-800 text-white shadow-md' : 'text-stone-600 hover:bg-stone-100'}"><i data-lucide="${ic}" class="w-4 h-4"></i>${l}</button>`).join('')}
+          <button onclick="App.resetDemo()" class="shrink-0 flex items-center gap-2.5 px-4 py-2.5 lg:py-3 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 lg:mt-4"><i data-lucide="database-backup" class="w-4 h-4"></i>Reset Data</button>
+        </nav>
+      </aside>
+      <section id="adminBody" class="min-w-0">${adminViews[t]()}</section>
+    </div>`;
+  };
+  const adminViews = {};
+  const revenue = () => state.orders.filter(o => o.status !== 'Dibatalkan').reduce((s, o) => s + o.total, 0);
+  adminViews.overview = () => {
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); return d; });
+    const daily = days.map(d => state.orders.filter(o => o.status !== 'Dibatalkan' && new Date(o.date).toDateString() === d.toDateString()).reduce((s, o) => s + o.total, 0));
+    const mx = Math.max(...daily, 1);
+    const byCat = ['Jilbab', 'Gamis', 'Mukena'].map(c => [c, state.orders.filter(o => o.status !== 'Dibatalkan').flatMap(o => o.items).filter(it => prod(it.id)?.cat === c).reduce((s, it) => s + it.qty * it.price, 0)]);
+    const catTot = byCat.reduce((s, x) => s + x[1], 0) || 1;
+    const low = state.products.filter(p => p.stock < 15).sort((a, b) => a.stock - b.stock).slice(0, 5);
+    const stat = (ic, label, val, sub, color) => `<div class="bg-white rounded-3xl p-5 border border-stone-100 reveal"><div class="flex items-center justify-between"><span class="w-11 h-11 rounded-2xl grid place-items-center ${color}"><i data-lucide="${ic}" class="w-5 h-5"></i></span><span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">${sub}</span></div><div class="mt-4 text-2xl font-bold">${val}</div><div class="text-xs text-stone-500">${label}</div></div>`;
+    return `<div class="flex items-end justify-between mb-6"><div><h1 class="font-serif text-3xl text-emerald2-900">Ringkasan Toko</h1><p class="text-sm text-stone-500">Performa 7 hari terakhir</p></div></div>
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        ${stat('wallet', 'Total Pendapatan', fmt(revenue()), '+12.5%', 'bg-emerald-50 text-emerald-700')}
+        ${stat('receipt', 'Total Pesanan', state.orders.length, '+8.2%', 'bg-sky-50 text-sky-700')}
+        ${stat('shirt', 'Produk Aktif', state.products.length, state.products.reduce((s, p) => s + p.stock, 0) + ' stok', 'bg-amber-50 text-amber-700')}
+        ${stat('users', 'Pelanggan', state.users.filter(u => u.role === 'customer').length, '+3 baru', 'bg-rose-50 text-rose-700')}
+      </div>
+      <div class="grid xl:grid-cols-3 gap-4 mt-4">
+        <div class="xl:col-span-2 bg-white rounded-3xl p-5 border border-stone-100 reveal">
+          <div class="flex items-center justify-between mb-6"><h3 class="font-semibold">Penjualan Harian</h3><span class="text-xs text-stone-500">${fmt(daily.reduce((a, b) => a + b, 0))}</span></div>
+          <div class="h-52 flex items-end gap-2 sm:gap-4">${daily.map((v, i) => `<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group"><span class="text-[10px] font-semibold text-stone-500 opacity-0 group-hover:opacity-100 transition">${v ? Math.round(v / 1000) + 'k' : '0'}</span><div class="bar w-full max-w-[44px] rounded-t-xl bg-gradient-to-t from-emerald2-800 to-emerald2-700 group-hover:from-gold-500 group-hover:to-gold-400" style="height:0%" data-h="${Math.max(4, v / mx * 100)}%"></div><span class="text-[10px] text-stone-400">${days[i].toLocaleDateString('id-ID', { weekday: 'short' })}</span></div>`).join('')}</div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-stone-100 reveal">
+          <h3 class="font-semibold mb-5">Penjualan per Kategori</h3>
+          <div class="space-y-5">${byCat.map(([c, v], i) => `<div><div class="flex justify-between text-sm mb-2"><span>${c}</span><span class="font-semibold">${Math.round(v / catTot * 100)}%</span></div><div class="h-2.5 rounded-full bg-stone-100 overflow-hidden"><div class="bar h-full rounded-full ${['bg-gold-500', 'bg-emerald2-800', 'bg-rose-400'][i]}" style="width:${v / catTot * 100}%"></div></div><div class="text-xs text-stone-400 mt-1">${fmt(v)}</div></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="grid xl:grid-cols-3 gap-4 mt-4">
+        <div class="xl:col-span-2 bg-white rounded-3xl p-5 border border-stone-100 reveal">
+          <div class="flex items-center justify-between mb-4"><h3 class="font-semibold">Pesanan Terbaru</h3><button onclick="App.adminTab('orders')" class="text-xs font-semibold text-gold-600">Lihat semua</button></div>
+          <div class="divide-y divide-stone-100">${[...state.orders].sort((a, b) => b.date - a.date).slice(0, 5).map(o => `<div class="py-3 flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-cream-100 grid place-items-center text-xs font-bold text-gold-600">${esc(o.customer.name[0])}</span><div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${esc(o.customer.name)}</div><div class="text-xs text-stone-400">${o.id}</div></div><span class="hidden sm:inline text-[11px] font-semibold px-2.5 py-1 rounded-full ${STATUS[o.status]}">${o.status}</span><span class="text-sm font-semibold">${fmt(o.total)}</span></div>`).join('')}</div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-stone-100 reveal">
+          <h3 class="font-semibold mb-4 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>Stok Menipis</h3>
+          <div class="space-y-3">${low.length ? low.map(p => `<div class="flex items-center gap-3"><img src="${esc(p.img)}" class="w-10 h-12 rounded-lg object-cover" alt=""><div class="flex-1 min-w-0"><div class="text-sm truncate">${esc(p.name)}</div><div class="text-xs ${p.stock < 10 ? 'text-rose-600' : 'text-amber-600'} font-semibold">Sisa ${p.stock}</div></div><button onclick="App.restock('${p.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald2-800 text-white btn-press">+20</button></div>`).join('') : '<p class="text-sm text-stone-500">Semua stok aman 👍</p>'}</div>
+        </div>
+      </div>`;
+  };
+  adminViews.products = () => {
+    const q = state.adminQ.toLowerCase();
+    const list = state.products.filter(p => (p.name + p.cat).toLowerCase().includes(q));
+    return `<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div><h1 class="font-serif text-3xl text-emerald2-900">Manajemen Produk</h1><p class="text-sm text-stone-500">${state.products.length} produk terdaftar</p></div>
+        <div class="flex gap-2"><div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i><input id="admQ" value="${esc(state.adminQ)}" oninput="App.adminSearch(this.value)" placeholder="Cari produk..." class="w-full sm:w-56 pl-10 pr-4 py-2.5 rounded-full border border-stone-200 bg-white text-sm focus:outline-none focus:border-gold-400"></div>
+        <button onclick="App.productForm()" class="shrink-0 px-5 py-2.5 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white text-sm font-semibold flex items-center gap-2 btn-press"><i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Tambah</span> Produk</button></div>
+      </div>
+      <div class="bg-white rounded-3xl border border-stone-100 overflow-hidden">
+        <div class="hidden md:grid grid-cols-[2.5fr_1fr_1.2fr_0.8fr_0.8fr_110px] gap-4 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-stone-400 bg-stone-50"><span>Produk</span><span>Kategori</span><span>Harga</span><span>Stok</span><span>Terjual</span><span class="text-right">Aksi</span></div>
+        <div class="divide-y divide-stone-100">${list.map(p => `<div class="grid grid-cols-[1fr_auto] md:grid-cols-[2.5fr_1fr_1.2fr_0.8fr_0.8fr_110px] gap-3 md:gap-4 items-center px-4 sm:px-5 py-3 hover:bg-cream-50 transition anim-fade">
+          <div class="flex items-center gap-3 min-w-0"><img src="${esc(p.img)}" class="w-12 h-14 rounded-xl object-cover" alt=""><div class="min-w-0"><div class="text-sm font-semibold truncate">${esc(p.name)}</div><div class="text-xs text-stone-400 md:hidden">${p.cat} • ${fmt(priceOf(p))} • Stok ${p.stock}</div>${p.badge ? `<span class="hidden md:inline text-[10px] font-semibold text-gold-600">${esc(p.badge)}</span>` : ''}</div></div>
+          <span class="hidden md:block text-sm">${p.cat}</span>
+          <span class="hidden md:block text-sm"><b>${fmt(priceOf(p))}</b>${p.sale ? `<br><s class="text-xs text-stone-400">${fmt(p.price)}</s>` : ''}</span>
+          <span class="hidden md:block"><span class="text-xs font-semibold px-2.5 py-1 rounded-full ${p.stock <= 0 ? 'bg-rose-100 text-rose-700' : p.stock < 10 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-50 text-emerald-700'}">${p.stock}</span></span>
+          <span class="hidden md:block text-sm text-stone-500">${p.sold}</span>
+          <div class="flex justify-end gap-1"><button onclick="App.productForm('${p.id}')" class="w-9 h-9 rounded-full grid place-items-center hover:bg-sky-50 text-sky-600 btn-press" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button><button onclick="App.deleteProduct('${p.id}')" class="w-9 h-9 rounded-full grid place-items-center hover:bg-rose-50 text-rose-600 btn-press" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>
+        </div>`).join('') || '<div class="p-10 text-center text-sm text-stone-500">Tidak ada produk.</div>'}</div>
+      </div>`;
+  };
+  adminViews.orders = () => {
+    const f = state.orderFilter;
+    const list = [...state.orders].filter(o => f === 'Semua' || o.status === f).sort((a, b) => b.date - a.date);
+    return `<div class="mb-6"><h1 class="font-serif text-3xl text-emerald2-900">Manajemen Pesanan</h1><p class="text-sm text-stone-500">Ubah status pesanan pelanggan</p></div>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar mb-5">${['Semua', ...Object.keys(STATUS)].map(s => `<button onclick="App.setOrderFilter('${s}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold btn-press ${f === s ? 'bg-emerald2-800 text-white' : 'bg-white border border-stone-200 text-stone-600'}">${s} <span class="opacity-60">${s === 'Semua' ? state.orders.length : state.orders.filter(o => o.status === s).length}</span></button>`).join('')}</div>
+      <div class="space-y-3">${list.map(o => `<div class="bg-white rounded-2xl border border-stone-100 p-4 sm:p-5 anim-fade">
+        <div class="flex flex-wrap items-center gap-3 justify-between">
+          <div class="flex items-center gap-3 min-w-0"><span class="w-10 h-10 rounded-full bg-cream-100 grid place-items-center font-bold text-gold-600">${esc(o.customer.name[0])}</span><div class="min-w-0"><div class="font-semibold text-sm">${o.id} <span class="font-normal text-stone-400">• ${esc(o.customer.name)}</span></div><div class="text-xs text-stone-400">${new Date(o.date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} • ${o.payment} • ${o.shippingMethod}</div></div></div>
+          <div class="flex items-center gap-2"><b class="text-sm">${fmt(o.total)}</b>
+            <select onchange="App.updateStatus('${o.id}',this.value)" class="text-xs font-semibold rounded-full px-3 py-2 border-0 focus:ring-2 focus:ring-gold-400 ${STATUS[o.status]}">${Object.keys(STATUS).map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            <button onclick="App.orderDetail('${o.id}')" class="w-9 h-9 rounded-full grid place-items-center hover:bg-stone-100 btn-press"><i data-lucide="eye" class="w-4 h-4"></i></button>
+            <button onclick="App.deleteOrder('${o.id}')" class="w-9 h-9 rounded-full grid place-items-center hover:bg-rose-50 text-rose-600 btn-press"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="mt-3 flex gap-2 overflow-x-auto no-scrollbar">${o.items.map(it => `<div class="shrink-0 flex items-center gap-2 bg-stone-50 rounded-xl pr-3"><img src="${esc(it.img)}" class="w-9 h-10 rounded-lg object-cover" alt=""><span class="text-xs">${esc(it.name)} ×${it.qty}</span></div>`).join('')}</div>
+      </div>`).join('') || '<div class="p-10 text-center text-sm text-stone-500 bg-white rounded-2xl">Tidak ada pesanan.</div>'}</div>`;
+  };
+  adminViews.customers = () => {
+    const list = state.users;
+    return `<div class="mb-6"><h1 class="font-serif text-3xl text-emerald2-900">Pelanggan</h1><p class="text-sm text-stone-500">${list.length} akun terdaftar</p></div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">${list.map(u => { const os = state.orders.filter(o => o.userId === u.id); const sp = os.filter(o => o.status !== 'Dibatalkan').reduce((s, o) => s + o.total, 0); return `<div class="bg-white rounded-3xl border border-stone-100 p-5 reveal">
+        <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white grid place-items-center font-bold">${esc(u.name[0])}</span><div class="min-w-0 flex-1"><div class="font-semibold truncate">${esc(u.name)}</div><div class="text-xs text-stone-500 truncate">${esc(u.email)}</div></div><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-gold-500/15 text-gold-600' : 'bg-emerald-50 text-emerald-700'}">${u.role}</span></div>
+        <div class="grid grid-cols-2 gap-3 mt-4 text-center"><div class="rounded-2xl bg-cream-50 p-3"><div class="font-bold">${os.length}</div><div class="text-[11px] text-stone-500">Pesanan</div></div><div class="rounded-2xl bg-cream-50 p-3"><div class="font-bold text-sm">${fmt(sp)}</div><div class="text-[11px] text-stone-500">Belanja</div></div></div>
+        <div class="mt-3 text-xs text-stone-400 flex items-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i>${esc(u.phone || '-')} • ${esc(u.city || '-')}</div>
+        ${u.id !== state.user.id && u.role !== 'admin' ? `<button onclick="App.deleteUser('${u.id}')" class="mt-3 w-full py-2 rounded-full text-xs font-semibold text-rose-600 border border-rose-100 hover:bg-rose-50 btn-press">Hapus Akun</button>` : ''}
+      </div>`; }).join('')}</div>`;
+  };
+  function adminTab(t) { state.adminTab = t; render(); }
+  function adminSearch(v) { state.adminQ = v; $('#adminBody').innerHTML = adminViews.products(); icons(); const i = $('#admQ'); i.focus(); i.setSelectionRange(v.length, v.length); }
+  function setOrderFilter(f) { state.orderFilter = f; $('#adminBody').innerHTML = adminViews.orders(); icons(); }
+  function rerenderAdmin() { if (state.view === 'admin') { $('#adminBody').innerHTML = adminViews[state.adminTab](); icons(); reveal(); animateBars(); } }
+
+  function productForm(id) {
+    const p = id ? prod(id) : { name: '', cat: 'Gamis', price: '', sale: '', stock: 10, img: img(Math.floor(Math.random() * 10)), badge: '', colors: ['#1c3a33', '#c9a96e'], desc: '' };
+    const fi = 'mt-1 w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400';
+    const m = openModal(`<form id="pf" class="p-6 sm:p-8">
+      <h3 class="font-serif text-2xl text-emerald2-900">${id ? 'Edit Produk' : 'Tambah Produk Baru'}</h3>
+      <p class="text-sm text-stone-500 mb-5">${id ? 'Perbarui informasi produk' : 'Lengkapi detail produk di bawah'}</p>
+      <div class="flex gap-4 mb-4"><img id="pfPrev" src="${esc(p.img)}" class="w-20 h-24 rounded-xl object-cover bg-cream-100" alt=""><div class="flex-1"><span class="text-xs font-semibold text-stone-500">Gambar</span>
+        <div class="flex gap-1.5 mt-1 flex-wrap">${IMG_IDS.map((_, i) => `<button type="button" onclick="document.getElementById('pfImg').value='${img(i)}';document.getElementById('pfPrev').src='${img(i)}'" class="w-8 h-8 rounded-lg overflow-hidden ring-1 ring-stone-200 hover:ring-gold-500"><img src="${img(i).replace('h=900&w=700', 'h=80&w=80')}" class="w-full h-full object-cover" alt=""></button>`).join('')}</div>
+        <input id="pfImg" value="${esc(p.img)}" oninput="document.getElementById('pfPrev').src=this.value" class="${fi} text-xs" placeholder="atau tempel URL gambar"></div></div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="col-span-2"><span class="text-xs font-semibold text-stone-500">Nama Produk *</span><input id="pfName" required value="${esc(p.name)}" class="${fi}"></label>
+        <label><span class="text-xs font-semibold text-stone-500">Kategori</span><select id="pfCat" class="${fi}">${['Jilbab', 'Gamis', 'Mukena'].map(c => `<option ${c === p.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+        <label><span class="text-xs font-semibold text-stone-500">Label</span><select id="pfBadge" class="${fi}">${['', 'Baru', 'Bestseller', 'Promo', 'Eksklusif', 'Limited'].map(c => `<option value="${c}" ${c === p.badge ? 'selected' : ''}>${c || '— Tanpa label —'}</option>`).join('')}</select></label>
+        <label><span class="text-xs font-semibold text-stone-500">Harga Normal *</span><input id="pfPrice" required type="number" min="1000" value="${p.price}" class="${fi}"></label>
+        <label><span class="text-xs font-semibold text-stone-500">Harga Diskon</span><input id="pfSale" type="number" min="0" value="${p.sale || ''}" class="${fi}" placeholder="opsional"></label>
+        <label><span class="text-xs font-semibold text-stone-500">Stok *</span><input id="pfStock" required type="number" min="0" value="${p.stock}" class="${fi}"></label>
+        <label><span class="text-xs font-semibold text-stone-500">Warna (hex, koma)</span><input id="pfColors" value="${esc(p.colors.join(','))}" class="${fi}"></label>
+        <label class="col-span-2"><span class="text-xs font-semibold text-stone-500">Deskripsi</span><textarea id="pfDesc" rows="3" class="${fi}">${esc(p.desc)}</textarea></label>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-3"><button type="button" data-close class="py-3 rounded-full border border-stone-200 font-semibold hover:bg-stone-50 btn-press">Batal</button><button class="py-3 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold btn-press flex items-center justify-center gap-2"><i data-lucide="save" class="w-4 h-4"></i>Simpan</button></div>
+    </form>`, 'max-w-xl');
+    m.querySelector('#pf').onsubmit = e => {
+      e.preventDefault();
+      const price = +$('#pfPrice').value, sale = +$('#pfSale').value || null;
+      if (sale && sale >= price) return toast('Harga diskon harus lebih kecil dari harga normal', 'error');
+      const data = { name: $('#pfName').value.trim(), cat: $('#pfCat').value, badge: $('#pfBadge').value, price, sale, stock: +$('#pfStock').value, img: $('#pfImg').value.trim() || img(0), colors: $('#pfColors').value.split(',').map(s => s.trim()).filter(Boolean), desc: $('#pfDesc').value.trim() || 'Produk busana muslimah premium.' };
+      data.sizes = SIZES[data.cat];
+      if (id) { Object.assign(prod(id), data); toast(`Produk "${esc(data.name)}" diperbarui`, 'success'); }
+      else { state.products.unshift({ id: 'p' + Date.now(), rating: 5.0, sold: 0, createdAt: Date.now(), ...data }); toast(`Produk "${esc(data.name)}" ditambahkan`, 'success'); }
+      save('products'); closeModal(m); rerenderAdmin();
+    };
+  }
+  function deleteProduct(id) {
+    const p = prod(id);
+    confirmDialog({ title: 'Hapus produk?', msg: `"${esc(p.name)}" akan dihapus permanen dari katalog.`, ok: 'Hapus', danger: true, icon: 'trash-2', onOk: () => {
+      state.products = state.products.filter(x => x.id !== id); state.cart = state.cart.filter(c => c.id !== id); state.wishlist = state.wishlist.filter(w => w !== id);
+      save('products', 'cart', 'wishlist'); updateBadges(); rerenderAdmin(); toast('Produk berhasil dihapus', 'success');
+    } });
+  }
+  function restock(id) { prod(id).stock += 20; save('products'); rerenderAdmin(); toast('Stok ditambah +20', 'success'); }
+  function updateStatus(id, s) { const o = state.orders.find(x => x.id === id); o.status = s; save('orders'); rerenderAdmin(); toast(`${id} → ${s}`, 'success'); }
+  function deleteOrder(id) { confirmDialog({ title: 'Hapus pesanan?', msg: `Pesanan ${id} akan dihapus dari sistem.`, ok: 'Hapus', danger: true, icon: 'trash-2', onOk: () => { state.orders = state.orders.filter(o => o.id !== id); save('orders'); rerenderAdmin(); toast('Pesanan dihapus', 'success'); } }); }
+  function deleteUser(id) { confirmDialog({ title: 'Hapus akun?', msg: 'Akun pelanggan ini akan dihapus.', ok: 'Hapus', danger: true, icon: 'user-x', onOk: () => { state.users = state.users.filter(u => u.id !== id); save('users'); rerenderAdmin(); toast('Akun dihapus', 'success'); } }); }
+  function orderDetail(id) {
+    const o = state.orders.find(x => x.id === id);
+    openModal(`<div class="p-6 sm:p-8"><div class="flex items-center gap-2"><h3 class="font-serif text-2xl text-emerald2-900">${o.id}</h3><span class="text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS[o.status]}">${o.status}</span></div>
+      <p class="text-xs text-stone-500 mt-1">${new Date(o.date).toLocaleString('id-ID')}</p>
+      <div class="mt-5 p-4 rounded-2xl bg-cream-50 text-sm space-y-1"><div class="font-semibold">${esc(o.customer.name)}</div><div class="text-stone-500">${esc(o.customer.phone)}</div><div class="text-stone-500">${esc(o.customer.address)}, ${esc(o.customer.city)}</div></div>
+      <div class="mt-4 space-y-3">${o.items.map(it => `<div class="flex items-center gap-3"><img src="${esc(it.img)}" class="w-12 h-14 rounded-lg object-cover" alt=""><div class="flex-1 text-sm"><div class="font-medium">${esc(it.name)}</div><div class="text-xs text-stone-500">${it.size} • ${it.qty} × ${fmt(it.price)}</div></div><b class="text-sm">${fmt(it.qty * it.price)}</b></div>`).join('')}</div>
+      <div class="mt-4 pt-4 border-t border-dashed text-sm space-y-1"><div class="flex justify-between"><span class="text-stone-500">Subtotal</span><span>${fmt(o.subtotal)}</span></div>${o.discount ? `<div class="flex justify-between text-emerald-600"><span>Diskon</span><span>-${fmt(o.discount)}</span></div>` : ''}<div class="flex justify-between"><span class="text-stone-500">Ongkir (${o.shippingMethod})</span><span>${fmt(o.shipping)}</span></div><div class="flex justify-between font-bold text-base pt-1"><span>Total</span><span>${fmt(o.total)}</span></div><div class="text-xs text-stone-500">Pembayaran: ${o.payment}</div></div>
+    </div>`);
+  }
+  function resetDemo() {
+    confirmDialog({ title: 'Reset semua data demo?', msg: 'Produk, pesanan, pengguna, keranjang & wishlist akan kembali ke data awal.', ok: 'Reset', danger: true, icon: 'database-backup', onOk: () => {
+      Object.keys(localStorage).filter(k => k.startsWith('sakinah_')).forEach(k => localStorage.removeItem(k));
+      state.products = structuredClone(SEED_PRODUCTS); state.users = structuredClone(SEED_USERS); state.orders = structuredClone(SEED_ORDERS); state.cart = []; state.wishlist = []; state.voucher = null;
+      const adm = state.users[0]; state.user = adm; save('products', 'users', 'orders', 'cart', 'wishlist', 'user', 'voucher'); DB.set('voucher', null);
+      render(); toast('Data demo berhasil direset', 'success');
+    } });
+  }
+
+  // ===================== Product Detail =====================
+  function openProduct(id) {
+    const p = prod(id); if (!p) return;
+    state.pd = { id, size: p.sizes[0], color: p.colors[0], qty: 1 };
+    const related = state.products.filter(x => x.cat === p.cat && x.id !== id).slice(0, 4);
+    openModal(`<div class="grid md:grid-cols-2">
+      <div class="relative bg-cream-100 md:rounded-l-3xl overflow-hidden aspect-[4/5] md:aspect-auto md:min-h-[560px]">
+        <img src="${esc(p.img)}" class="kenburns absolute inset-0 w-full h-full object-cover" alt="${esc(p.name)}">
+        ${p.badge ? `<span class="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald2-800 text-gold-300">${esc(p.badge)}</span>` : ''}
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col">
+        <p class="text-xs uppercase tracking-[.25em] text-gold-500 font-semibold">${p.cat}</p>
+        <h2 class="font-serif text-3xl text-emerald2-900 mt-2 leading-tight pr-8">${esc(p.name)}</h2>
+        <div class="mt-2 flex items-center gap-3 text-sm">${stars(p.rating)}<span class="text-stone-400">•</span><span class="text-stone-500">${p.sold} terjual</span><span class="text-stone-400">•</span><span class="${p.stock < 10 ? 'text-rose-600' : 'text-emerald-600'} font-medium">Stok ${p.stock}</span></div>
+        <div class="mt-4 flex flex-wrap items-baseline gap-2">${priceTag(p, true)}</div>
+        <p class="mt-4 text-sm text-stone-600 leading-relaxed">${esc(p.desc)}</p>
+        <div class="mt-5"><div class="text-sm font-semibold mb-2">Warna</div><div id="pdColors" class="flex gap-2">${p.colors.map((c, i) => `<button onclick="App.pdSet('color','${c}',this)" class="w-9 h-9 rounded-full border-2 transition ${i === 0 ? 'ring-2 ring-offset-2 ring-emerald2-800 border-white' : 'border-stone-200'}" style="background:${c}"></button>`).join('')}</div></div>
+        <div class="mt-5"><div class="text-sm font-semibold mb-2 flex justify-between">Ukuran <button onclick="App.sizeGuide()" class="text-xs text-gold-600 font-medium underline">Panduan ukuran</button></div><div id="pdSizes" class="flex flex-wrap gap-2">${p.sizes.map((s, i) => `<button onclick="App.pdSet('size','${s}',this)" class="min-w-[52px] px-4 py-2 rounded-xl border text-sm font-semibold transition ${i === 0 ? 'bg-emerald2-800 text-white border-emerald2-800' : 'border-stone-200 hover:border-stone-400'}">${s}</button>`).join('')}</div></div>
+        <div class="mt-5 flex items-center gap-3"><div class="text-sm font-semibold">Jumlah</div><div class="flex items-center rounded-full border border-stone-200"><button onclick="App.pdQty(-1)" class="w-10 h-10 grid place-items-center btn-press"><i data-lucide="minus" class="w-4 h-4"></i></button><span id="pdQty" class="w-8 text-center font-semibold">1</span><button onclick="App.pdQty(1)" class="w-10 h-10 grid place-items-center btn-press"><i data-lucide="plus" class="w-4 h-4"></i></button></div></div>
+        <div class="mt-6 flex gap-2">
+          <button ${p.stock <= 0 ? 'disabled' : ''} onclick="App.pdAdd(false)" class="flex-1 py-3.5 rounded-full border-2 border-emerald2-800 text-emerald2-800 font-semibold flex items-center justify-center gap-2 hover:bg-emerald2-800 hover:text-white transition btn-press disabled:opacity-40"><i data-lucide="shopping-bag" class="w-4 h-4"></i>Keranjang</button>
+          <button ${p.stock <= 0 ? 'disabled' : ''} onclick="App.pdAdd(true)" class="flex-1 py-3.5 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold btn-press disabled:opacity-40">Beli Sekarang</button>
+          <button onclick="App.toggleWish('${p.id}',this)" class="w-[52px] shrink-0 rounded-full border border-stone-200 grid place-items-center btn-press"><i data-lucide="heart" class="w-5 h-5 ${state.wishlist.includes(p.id) ? 'fill-rose-500 text-rose-500' : ''}"></i></button>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-2 text-center text-[11px] text-stone-500">${[['shield-check', 'Original'], ['refresh-ccw', 'Retur 7 hari'], ['truck', 'Kirim cepat']].map(([i, t]) => `<div class="p-2.5 rounded-xl bg-cream-50"><i data-lucide="${i}" class="w-4 h-4 mx-auto text-gold-600 mb-1"></i>${t}</div>`).join('')}</div>
+        ${related.length ? `<div class="mt-6"><div class="text-sm font-semibold mb-3">Produk serupa</div><div class="grid grid-cols-4 gap-2">${related.map(r => `<button onclick="App.closeModal();setTimeout(()=>App.openProduct('${r.id}'),220)" class="text-left"><img src="${esc(r.img)}" class="aspect-[3/4] w-full object-cover rounded-lg hover:opacity-80 transition" alt=""><div class="text-[10px] mt-1 truncate">${esc(r.name)}</div></button>`).join('')}</div></div>` : ''}
+      </div>
+    </div>`, 'max-w-4xl');
+  }
+  function pdSet(k, v, el) {
+    state.pd[k] = v;
+    const wrap = el.parentElement;
+    if (k === 'size') [...wrap.children].forEach(b => b.className = b === el ? 'min-w-[52px] px-4 py-2 rounded-xl border text-sm font-semibold transition bg-emerald2-800 text-white border-emerald2-800' : 'min-w-[52px] px-4 py-2 rounded-xl border text-sm font-semibold transition border-stone-200 hover:border-stone-400');
+    else [...wrap.children].forEach(b => { b.classList.toggle('ring-2', b === el); b.classList.toggle('ring-offset-2', b === el); b.classList.toggle('ring-emerald2-800', b === el); });
+  }
+  function pdQty(d) { const p = prod(state.pd.id); state.pd.qty = Math.max(1, Math.min(p.stock, state.pd.qty + d)); $('#pdQty').textContent = state.pd.qty; }
+  function pdAdd(buyNow) { const { id, size, color, qty } = state.pd; if (addToCart(id, size, color, qty)) { closeModal(); if (buyNow) setTimeout(() => go('checkout'), 250); } }
+  function sizeGuide() {
+    openModal(`<div class="p-6 sm:p-8"><h3 class="font-serif text-2xl text-emerald2-900 mb-4">Panduan Ukuran Gamis</h3><table class="w-full text-sm text-center"><thead class="bg-cream-100"><tr><th class="py-2 rounded-l-lg">Size</th><th>Lingkar Dada</th><th>Panjang</th><th class="rounded-r-lg">Lengan</th></tr></thead><tbody class="divide-y">${[['S', 96, 135, 55], ['M', 102, 138, 56], ['L', 108, 140, 57], ['XL', 116, 142, 58]].map(r => `<tr><td class="py-2.5 font-semibold">${r[0]}</td><td>${r[1]} cm</td><td>${r[2]} cm</td><td>${r[3]} cm</td></tr>`).join('')}</tbody></table><p class="text-xs text-stone-500 mt-4">Toleransi ukuran 1-2 cm. Jilbab: All Size (115×115 cm / 75×180 cm untuk pashmina).</p></div>`, 'max-w-md');
+  }
+
+  // ===================== Cart =====================
+  function addToCart(id, size, color, qty = 1) {
+    const p = prod(id);
+    if (!p || p.stock <= 0) { toast('Yah, stoknya lagi habis 😢', 'error'); return false; }
+    const key = `${id}|${size}|${color}`;
+    const ex = state.cart.find(c => c.key === key);
+    const inCart = state.cart.filter(c => c.id === id).reduce((s, c) => s + c.qty, 0);
+    if (inCart + qty > p.stock) { toast(`Stok tersisa ${p.stock}`, 'warn'); return false; }
+    ex ? ex.qty += qty : state.cart.push({ key, id, size, color, qty });
+    save('cart'); updateBadges(); bumpBadge('cart');
+    toast(`<b>${esc(p.name)}</b> udah masuk keranjang!`, 'success');
+    return true;
+  }
+  function quickAdd(id) { const p = prod(id); addToCart(id, p.sizes[0], p.colors[0], 1); }
+  function setQty(key, d) {
+    const c = state.cart.find(x => x.key === key); const p = prod(c.id);
+    const nq = c.qty + d;
+    if (nq < 1) return removeItem(key);
+    if (nq > p.stock) return toast(`Stok maksimal ${p.stock}`, 'warn');
+    c.qty = nq; save('cart'); renderCart(); updateBadges();
+  }
+  function removeItem(key) {
+    const c = state.cart.find(x => x.key === key); const p = prod(c.id);
+    confirmDialog({ title: 'Yakin mau dihapus?', msg: `${esc(p.name)} (${c.size}) bakal dikeluarin dari keranjang.`, ok: 'Hapus aja', danger: true, icon: 'trash-2', onOk: () => {
+      state.cart = state.cart.filter(x => x.key !== key); save('cart'); renderCart(); updateBadges(); toast('Oke, produknya udah dihapus', 'info'); if (state.view === 'checkout' && !state.cart.length) go('shop');
+    } });
+  }
+  function applyVoucher() {
+    const code = ($('#vcInput').value || '').trim().toUpperCase();
+    if (!VOUCHERS[code]) return toast('Kode vouchernya nggak valid, coba cek lagi ya', 'error');
+    state.voucher = code; save('voucher'); renderCart(); toast(`Asik! Voucher ${code} kepake — ${VOUCHERS[code].label}`, 'success');
+  }
+  function removeVoucher() { state.voucher = null; save('voucher'); renderCart(); toast('Voucher dilepas', 'info'); }
+  function renderCart() {
+    const lines = cartLines();
+    $('#cartCountTitle').textContent = lines.length ? `(${cartCount()})` : '';
+    if (!lines.length) {
+      $('#cartBody').innerHTML = empty('shopping-bag', 'Keranjangmu masih kosong', 'Yuk isi dengan outfit kesukaanmu!', `<button onclick="App.go('shop')" class="mt-6 px-6 py-3 rounded-full bg-emerald2-800 text-white font-semibold btn-press">Mulai Belanja</button>`);
+      $('#cartFoot').innerHTML = ''; icons(); return;
+    }
+    const remain = 500000 - subtotal();
+    $('#cartBody').innerHTML = `<div class="px-5 pt-4"><div class="p-3 rounded-2xl bg-cream-50 text-xs">${remain > 0 ? `Tambah <b>${fmt(remain)}</b> lagi biar dapet <b class="text-emerald2-800">free ongkir</b>!` : '🎉 Yeay! Kamu dapet <b class="text-emerald2-800">free ongkir Reguler</b>'}<div class="mt-2 h-1.5 rounded-full bg-stone-200 overflow-hidden"><div class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:${Math.min(100, subtotal() / 5000)}%"></div></div></div></div>
+      <div class="p-5 space-y-4">${lines.map(l => `<div class="flex gap-3 anim-fade"><img src="${esc(l.p.img)}" class="w-20 h-24 rounded-xl object-cover cursor-pointer" onclick="App.toggleCart(false);App.openProduct('${l.id}')" alt="">
+        <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><div class="text-sm font-semibold leading-snug line-clamp-2">${esc(l.p.name)}</div><button onclick="App.removeItem('${l.key}')" class="text-stone-400 hover:text-rose-600 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>
+        <div class="text-xs text-stone-500 mt-1 flex items-center gap-1.5">${l.size} • <span class="w-3 h-3 rounded-full inline-block border" style="background:${l.color}"></span></div>
+        <div class="mt-2 flex items-center justify-between"><div class="flex items-center rounded-full border border-stone-200"><button onclick="App.setQty('${l.key}',-1)" class="w-8 h-8 grid place-items-center btn-press"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button><span class="w-6 text-center text-sm font-semibold">${l.qty}</span><button onclick="App.setQty('${l.key}',1)" class="w-8 h-8 grid place-items-center btn-press"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button></div><span class="font-bold text-sm">${fmt(priceOf(l.p) * l.qty)}</span></div></div></div>`).join('')}</div>`;
+    $('#cartFoot').innerHTML = `${state.voucher ? `<div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 text-emerald-700 text-sm mb-3"><span class="flex items-center gap-2"><i data-lucide="ticket-percent" class="w-4 h-4"></i><b>${state.voucher}</b> — ${VOUCHERS[state.voucher].label}</span><button onclick="App.removeVoucher()"><i data-lucide="x" class="w-4 h-4"></i></button></div>`
+      : `<div class="flex gap-2 mb-1"><input id="vcInput" placeholder="Kode voucher" class="flex-1 min-w-0 rounded-full border border-stone-200 px-4 py-2.5 text-sm uppercase focus:outline-none focus:border-gold-400"><button onclick="App.applyVoucher()" class="px-5 rounded-full bg-cream-100 hover:bg-cream-200 text-sm font-semibold btn-press">Pakai</button></div><p class="text-[11px] text-stone-400 mb-3">Coba: SAKINAH10 • RAMADHAN50 • ONGKIRFREE</p>`}
+      <div class="space-y-1.5 text-sm"><div class="flex justify-between"><span class="text-stone-500">Subtotal</span><span>${fmt(subtotal())}</span></div>${discount() ? `<div class="flex justify-between text-emerald-600"><span>Diskon</span><span>-${fmt(discount())}</span></div>` : ''}<div class="flex justify-between text-lg font-bold"><span>Total</span><span>${fmt(subtotal() - discount())}</span></div></div>
+      <button onclick="App.go('checkout')" class="mt-4 w-full py-4 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold flex items-center justify-center gap-2 btn-press">Checkout <i data-lucide="arrow-right" class="w-4 h-4"></i></button>`;
+    icons();
+  }
+
+  // ===================== Wishlist =====================
+  function toggleWish(id, el) {
+    const i = state.wishlist.indexOf(id);
+    if (i > -1) { state.wishlist.splice(i, 1); toast('Udah dihapus dari wishlist', 'info'); }
+    else { state.wishlist.push(id); toast('Disimpan ke wishlist ❤', 'success'); }
+    save('wishlist'); updateBadges(); bumpBadge('wish');
+    if (el) { const ic = el.querySelector('svg, i'); if (ic) { ic.classList.toggle('fill-rose-500', i === -1); ic.classList.toggle('text-rose-500', i === -1); } el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    if (state.view === 'wishlist') render();
+  }
+
+  // ===================== Checkout & Orders =====================
+  function placeOrder() {
+    const lines = cartLines();
+    for (const l of lines) if (l.qty > l.p.stock) return toast(`Stok ${l.p.name} tidak cukup`, 'error');
+    const m = openModal(`<div class="p-10 text-center"><div class="mx-auto w-16 h-16 rounded-full border-4 border-cream-100 border-t-emerald2-800 animate-spin"></div><h3 class="mt-6 font-semibold text-lg">Lagi proses pembayaran...</h3><p class="text-sm text-stone-500 mt-1">Sebentar ya, jangan ditutup dulu</p><div class="mt-4 text-xs text-stone-400" id="payStep">Menghubungkan ke ${state.checkout.payment}</div></div>`, 'max-w-sm', { noClose: true });
+    setTimeout(() => { const s = m.querySelector('#payStep'); if (s) s.textContent = 'Lagi dicek, dikit lagi beres...'; }, 800);
+    setTimeout(() => {
+      const order = {
+        id: 'SKN-' + Date.now().toString().slice(-6), userId: state.user.id,
+        customer: { name: $('#coName').value, phone: $('#coPhone').value, address: $('#coAddr').value, city: $('#coCity').value },
+        items: lines.map(l => ({ id: l.id, name: l.p.name, img: l.p.img, price: priceOf(l.p), qty: l.qty, size: l.size, color: l.color })),
+        subtotal: subtotal(), discount: discount(), shipping: shipCost(), total: subtotal() - discount() + shipCost(),
+        payment: state.checkout.payment, shippingMethod: state.checkout.shipping,
+        status: state.checkout.payment === 'COD' ? 'Diproses' : 'Menunggu Pembayaran', date: Date.now()
+      };
+      lines.forEach(l => { l.p.stock -= l.qty; l.p.sold += l.qty; });
+      Object.assign(state.user, { address: order.customer.address, city: order.customer.city, phone: order.customer.phone });
+      const u = state.users.find(x => x.id === state.user.id); if (u) Object.assign(u, { address: order.customer.address, city: order.customer.city, phone: order.customer.phone });
+      state.orders.push(order); state.cart = []; state.voucher = null;
+      save('orders', 'products', 'cart', 'voucher', 'user', 'users'); closeModal(m); updateBadges();
+      setTimeout(() => successModal(order), 250);
+    }, 1800);
+  }
+  function successModal(o) {
+    const m = openModal(`<div class="p-8 text-center relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-emerald-50 to-transparent"></div>
+      <div class="relative mx-auto w-20 h-20 rounded-full bg-emerald2-800 text-gold-300 grid place-items-center anim-scale"><i data-lucide="check" class="w-10 h-10"></i></div>
+      <h3 class="relative mt-5 font-serif text-3xl text-emerald2-900">Yeay, pesanan berhasil! 🎉</h3>
+      <p class="text-sm text-stone-500 mt-2">Makasih banyak ya! Pesanan <b>${o.id}</b> udah kami terima dan segera kami proses.</p>
+      <div class="mt-5 p-4 rounded-2xl bg-cream-50 text-sm text-left space-y-1.5"><div class="flex justify-between"><span class="text-stone-500">Total</span><b>${fmt(o.total)}</b></div><div class="flex justify-between"><span class="text-stone-500">Pembayaran</span><span>${o.payment}</span></div><div class="flex justify-between"><span class="text-stone-500">Pengiriman</span><span>${o.shippingMethod}</span></div><div class="flex justify-between"><span class="text-stone-500">Status</span><span class="text-xs font-semibold px-2 py-0.5 rounded-full ${STATUS[o.status]}">${o.status}</span></div></div>
+      ${o.payment === 'Transfer Bank' && o.status === 'Menunggu Pembayaran' ? `<div class="mt-3 p-3 rounded-xl border border-dashed border-gold-400 text-xs">VA BCA: <b class="font-mono text-sm">8808 ${o.id.slice(-6)} 0021</b></div>` : ''}
+      ${o.payment === 'QRIS' && o.status === 'Menunggu Pembayaran' ? `<div class="mt-3 mx-auto w-28 h-28 grid grid-cols-6 gap-0.5 p-2 border rounded-xl">${[...Array(36)].map(() => `<span class="${Math.random() > .5 ? 'bg-stone-900' : ''}"></span>`).join('')}</div>` : ''}
+      <div class="mt-6 grid gap-2">
+        ${o.status === 'Menunggu Pembayaran' ? `<button id="sPay" class="py-3.5 rounded-full bg-emerald2-800 text-white font-semibold btn-press">Coba Bayar Sekarang (Simulasi)</button>` : ''}
+        <button id="sOrders" class="py-3.5 rounded-full border border-stone-200 font-semibold btn-press">Cek Pesanan Aku</button>
+      </div></div>`, 'max-w-md');
+    m.querySelector('#sPay')?.addEventListener('click', () => { payOrder(o.id, true); closeModal(m); go('orders'); });
+    m.querySelector('#sOrders').onclick = () => { closeModal(m); go('orders'); };
+  }
+  function payOrder(id, silent) {
+    const o = state.orders.find(x => x.id === id);
+    const doPay = () => { o.status = 'Diproses'; save('orders'); if (state.view === 'orders') render(); toast(`Pembayaran ${id} berhasil! Pesananmu langsung kami siapin ✓`, 'success'); };
+    silent ? doPay() : confirmDialog({ title: 'Bayar sekarang?', msg: `Kamu bakal bayar ${fmt(o.total)} lewat ${o.payment} (simulasi).`, ok: 'Bayar', icon: 'wallet', onOk: doPay });
+  }
+  function cancelOrder(id) {
+    confirmDialog({ title: 'Yakin mau batalin?', msg: `Pesanan ${id} bakal dibatalin. Nggak apa-apa, kamu bisa order lagi kapan aja kok.`, ok: 'Iya, batalin', danger: true, icon: 'x-circle', onOk: () => {
+      const o = state.orders.find(x => x.id === id); o.status = 'Dibatalkan';
+      o.items.forEach(it => { const p = prod(it.id); if (p) { p.stock += it.qty; p.sold = Math.max(0, p.sold - it.qty); } });
+      save('orders', 'products'); render(); toast('Pesanan dibatalkan', 'info');
+    } });
+  }
+  function completeOrder(id) { confirmDialog({ title: 'Paketnya udah sampai?', msg: 'Pastiin paketnya udah kamu terima dengan aman ya.', ok: 'Udah, aman!', icon: 'package-check', onOk: () => { state.orders.find(x => x.id === id).status = 'Selesai'; save('orders'); render(); toast('Makasih udah belanja di Sakinah! Semoga suka ya 🤍', 'success'); } }); }
+  function reorder(id) { const o = state.orders.find(x => x.id === id); let n = 0; o.items.forEach(it => { if (prod(it.id) && addToCartSilent(it)) n++; }); updateBadges(); toast(`${n} produk dimasukkan ke keranjang`, 'success'); toggleCart(true); }
+  function addToCartSilent(it) { const p = prod(it.id); if (p.stock < it.qty) return false; const key = `${it.id}|${it.size}|${it.color}`; const ex = state.cart.find(c => c.key === key); ex ? ex.qty += it.qty : state.cart.push({ key, id: it.id, size: it.size, color: it.color, qty: it.qty }); save('cart'); return true; }
+
+  // ===================== Auth =====================
+  let afterLogin = null;
+  function openLogin(cb, mode = 'login') {
+    afterLogin = cb || null; closeUserDrop();
+    const fi = 'mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400';
+    const m = openModal(`<div class="grid sm:grid-cols-[1fr_1.1fr]">
+      <div class="hidden sm:block relative min-h-[520px] rounded-l-3xl overflow-hidden"><img src="${img(11)}" class="absolute inset-0 w-full h-full object-cover object-top" alt=""><div class="absolute inset-0 bg-gradient-to-t from-emerald2-900/90 to-transparent"></div><div class="absolute bottom-0 p-6 text-white"><div class="font-serif text-3xl">Sakinah<span class="text-gold-400">.</span></div><p class="text-sm text-white/70 mt-2">Gabung bareng 25 ribu+ muslimah yang udah tampil cantik tiap hari ✨</p></div></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex p-1 rounded-full bg-cream-100 mb-6 mr-10 sm:mr-8"><button id="tLogin" class="flex-1 py-2 rounded-full text-sm font-semibold transition">Masuk</button><button id="tReg" class="flex-1 py-2 rounded-full text-sm font-semibold transition">Daftar</button></div>
+        <form id="fLogin" class="space-y-3">
+          <h3 class="font-serif text-2xl text-emerald2-900">Hai, welcome back! 👋</h3><p class="text-sm text-stone-500 -mt-1 mb-2">Login dulu yuk, biar belanjanya makin lancar.</p>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">Email</span><input id="lEmail" type="email" required class="${fi}" placeholder="email@kamu.com"></label>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">Password</span><div class="relative"><input id="lPass" type="password" required class="${fi} pr-11" placeholder="••••••"><button type="button" onclick="const i=document.getElementById('lPass');i.type=i.type==='password'?'text':'password'" class="absolute right-3 top-1/2 -translate-y-1/2 mt-0.5 text-stone-400"><i data-lucide="eye" class="w-4 h-4"></i></button></div></label>
+          <button class="w-full py-3.5 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold btn-press">Masuk</button>
+          <div class="relative py-2 text-center text-xs text-stone-400"><span class="bg-white px-2 relative z-10">Akun demo (klik untuk isi)</span><div class="absolute inset-x-0 top-1/2 h-px bg-stone-200"></div></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-demo="user@demo.com|123456" class="p-3 rounded-2xl border border-stone-200 hover:border-emerald2-800 text-left btn-press"><i data-lucide="user" class="w-4 h-4 text-emerald2-800"></i><div class="text-xs font-semibold mt-1">Customer</div><div class="text-[10px] text-stone-400">user@demo.com</div></button>
+            <button type="button" data-demo="admin@demo.com|admin123" class="p-3 rounded-2xl border border-stone-200 hover:border-gold-500 text-left btn-press"><i data-lucide="shield" class="w-4 h-4 text-gold-600"></i><div class="text-xs font-semibold mt-1">Admin</div><div class="text-[10px] text-stone-400">admin@demo.com</div></button>
+          </div>
+        </form>
+        <form id="fReg" class="space-y-3 hidden">
+          <h3 class="font-serif text-2xl text-emerald2-900">Bikin akun, yuk!</h3><p class="text-sm text-stone-500 -mt-1 mb-2">Gratis kok, plus langsung dapet voucher 10% 🎁</p>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">Nama Lengkap</span><input id="rName" required class="${fi}"></label>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">Email</span><input id="rEmail" type="email" required class="${fi}"></label>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">No. HP</span><input id="rPhone" type="tel" required class="${fi}"></label>
+          <label class="block"><span class="text-xs font-semibold text-stone-500">Password (min. 6)</span><input id="rPass" type="password" minlength="6" required class="${fi}"></label>
+          <button class="w-full py-3.5 rounded-full bg-emerald2-800 hover:bg-emerald2-900 text-white font-semibold btn-press">Daftar Sekarang</button>
+        </form>
+      </div></div>`, 'max-w-3xl');
+    const setMode = md => {
+      m.querySelector('#fLogin').classList.toggle('hidden', md !== 'login'); m.querySelector('#fReg').classList.toggle('hidden', md !== 'reg');
+      m.querySelector('#tLogin').className = `flex-1 py-2 rounded-full text-sm font-semibold transition ${md === 'login' ? 'bg-white shadow text-emerald2-900' : 'text-stone-500'}`;
+      m.querySelector('#tReg').className = `flex-1 py-2 rounded-full text-sm font-semibold transition ${md === 'reg' ? 'bg-white shadow text-emerald2-900' : 'text-stone-500'}`;
+    };
+    setMode(mode);
+    m.querySelector('#tLogin').onclick = () => setMode('login'); m.querySelector('#tReg').onclick = () => setMode('reg');
+    m.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { const [e, p] = b.dataset.demo.split('|'); m.querySelector('#lEmail').value = e; m.querySelector('#lPass').value = p; toast('Akun demo udah keisi, tinggal klik Masuk!', 'info'); });
+    m.querySelector('#fLogin').onsubmit = e => {
+      e.preventDefault();
+      const u = state.users.find(x => x.email.toLowerCase() === m.querySelector('#lEmail').value.trim().toLowerCase() && x.password === m.querySelector('#lPass').value);
+      if (!u) { toast('Email atau password-nya salah, coba cek lagi ya', 'error'); m.querySelector('.anim-scale').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+      loginAs(u, m);
+    };
+    m.querySelector('#fReg').onsubmit = e => {
+      e.preventDefault();
+      const email = m.querySelector('#rEmail').value.trim().toLowerCase();
+      if (state.users.some(x => x.email.toLowerCase() === email)) return toast('Email ini udah kepake, coba login aja', 'error');
+      const u = { id: 'u' + Date.now(), name: m.querySelector('#rName').value.trim(), email, phone: m.querySelector('#rPhone').value, password: m.querySelector('#rPass').value, role: 'customer', joined: new Date().toISOString().slice(0, 10) };
+      state.users.push(u); save('users'); loginAs(u, m, true);
+    };
+  }
+  function loginAs(u, m, isNew) {
+    const { password, ...safe } = u; state.user = safe; save('user'); closeModal(m);
+    toast(isNew ? `Yeay, akunmu udah jadi! Selamat datang, ${esc(u.name.split(' ')[0])} 🤍` : `Hai ${esc(u.name.split(' ')[0])}, seneng kamu balik lagi!`, 'success');
+    const cb = afterLogin; afterLogin = null;
+    if (cb) setTimeout(cb, 250); else if (u.role === 'admin') setTimeout(() => go('admin'), 250); else render();
+  }
+  function logout() {
+    closeUserDrop(); toggleMenu(false);
+    confirmDialog({ title: 'Mau logout?', msg: 'Tenang, keranjang & wishlist kamu tetap aman tersimpan kok.', ok: 'Logout', danger: true, icon: 'log-out', onOk: () => {
+      state.user = null; save('user'); if (['admin', 'orders', 'checkout'].includes(state.view)) state.view = 'home'; render(); toast('Kamu udah logout. Sampai ketemu lagi! 👋', 'info');
+    } });
+  }
+
+  // ===================== Search =====================
+  function openSearch() {
+    const m = openModal(`<div class="p-5 sm:p-6"><div class="relative mr-10"><i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i><input id="gq" autofocus placeholder="Lagi cari apa? Pashmina, gamis, mukena..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-cream-50 border border-stone-200 focus:outline-none focus:border-gold-400"></div>
+      <div class="flex flex-wrap gap-2 mt-4">${['Pashmina', 'Abaya', 'Mukena Bali', 'Khimar', 'Kaftan'].map(t => `<button data-t="${t}" class="px-3 py-1.5 rounded-full bg-cream-100 text-xs font-medium hover:bg-cream-200">${t}</button>`).join('')}</div>
+      <div id="gres" class="mt-4 space-y-1 max-h-[55vh] overflow-y-auto"></div></div>`, 'max-w-xl');
+    const inp = m.querySelector('#gq'), res = m.querySelector('#gres');
+    const run = () => { const q = inp.value.trim().toLowerCase(); const list = q ? state.products.filter(p => (p.name + p.cat + p.desc).toLowerCase().includes(q)) : state.products.slice(0, 5);
+      res.innerHTML = (q ? '' : '<p class="text-xs uppercase tracking-widest text-stone-400 mb-2">Populer</p>') + (list.length ? list.map(p => `<button data-id="${p.id}" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-cream-50 text-left anim-fade"><img src="${esc(p.img)}" class="w-12 h-14 rounded-lg object-cover" alt=""><div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${esc(p.name)}</div><div class="text-xs text-stone-500">${p.cat}</div></div><div class="text-sm font-semibold">${fmt(priceOf(p))}</div></button>`).join('') : '<p class="text-sm text-stone-500 text-center py-8">Tidak ada hasil untuk "' + esc(q) + '"</p>');
+      res.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { closeModal(m); setTimeout(() => openProduct(b.dataset.id), 220); }); };
+    inp.oninput = run; m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { inp.value = b.dataset.t; run(); });
+    inp.onkeydown = e => { if (e.key === 'Enter') { state.filter.q = inp.value; state.filter.cat = 'all'; closeModal(m); go('shop'); } };
+    run(); setTimeout(() => inp.focus(), 100);
+  }
+
+  // ===================== Effects =====================
+  let io;
+  function reveal() {
+    io?.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+  }
+  function animateBars() { requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('[data-h]').forEach(b => b.style.height = b.dataset.h), 80)); }
+  let cdT;
+  function countdown() {
+    clearInterval(cdT);
+    const tick = () => { const el = $('#countdown'); if (!el) return clearInterval(cdT); const end = new Date(); end.setHours(23, 59, 59, 999); let s = Math.floor((end - new Date()) / 1000); const h = Math.floor(s / 3600), mi = Math.floor(s % 3600 / 60), se = s % 60;
+      el.innerHTML = [h, mi, se].map(v => `<span class="w-10 h-10 rounded-xl bg-emerald2-800 text-white grid place-items-center font-bold">${String(v).padStart(2, '0')}</span>`).join('<span class="self-center font-bold text-emerald2-800">:</span>'); };
+    tick(); cdT = setInterval(tick, 1000);
+  }
+  window.addEventListener('scroll', () => $('#header').classList.toggle('shadow-md', scrollY > 10), { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleCart(false); toggleMenu(false); } });
+
+  function render() {
+    const app = $('#app');
+    app.innerHTML = views[state.view]();
+    renderChrome();
+    if (state.view === 'shop') renderShopGrid();
+    if (state.view === 'home') countdown();
+    if (state.view === 'admin') animateBars();
+    icons(); reveal();
+  }
+
+  function init() {
+    if (state.user) { const fresh = state.users.find(u => u.id === state.user.id); if (!fresh) { state.user = null; save('user'); } }
+    // Migrasi foto lama -> foto muslimah Indonesia
+    if (DB.get('imgv', 0) !== IMG_VERSION) {
+      const seed = Object.fromEntries(SEED_PRODUCTS.map(p => [p.id, p]));
+      const isNew = u => IMG_IDS.some(id => String(u).includes('/' + id + '/'));
+      state.products.forEach((p, i) => {
+        if (seed[p.id]) { p.img = seed[p.id].img; p.desc = seed[p.id].desc; }
+        else if (!isNew(p.img)) p.img = img(i);
+      });
+      state.orders.forEach(o => o.items.forEach(it => { const p = prod(it.id); it.img = p ? p.img : img(0); }));
+      save('products', 'orders'); DB.set('imgv', IMG_VERSION);
+    }
+    render();
+    setTimeout(() => { if (!DB.get('welcomed', false)) { toast('Hai, selamat datang di Sakinah! Selamat belanja ya ✨', 'info'); DB.set('welcomed', true); } }, 700);
+  }
+
+  return { init, go, shopCat, toggleMenu, toggleCart, userMenu, openLogin, logout, openSearch, openProduct, pdSet, pdQty, pdAdd, sizeGuide, quickAdd, toggleWish, setQty, removeItem, applyVoucher, removeVoucher, setFilter, resetFilter, setCo, placeOrder, payOrder, cancelOrder, completeOrder, reorder, adminTab, adminSearch, setOrderFilter, productForm, deleteProduct, restock, updateStatus, deleteOrder, deleteUser, orderDetail, resetDemo, closeModal: () => closeModal(), toast, fmt };
+})();
+document.addEventListener('DOMContentLoaded', App.init);
+</script>
+</body>
+</html>

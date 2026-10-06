@@ -4,6 +4,8 @@
 
 export type ShowcaseCategory =
     | "Kasir & Resto"
+    | "Bengkel & Otomotif"
+    | "Fashion Muslim"
     | "E-Commerce"
     | "Healthcare"
     | "Rental & Transportasi"
@@ -13,8 +15,7 @@ export type ShowcaseCategory =
     | "AI & Workflow"
     | "Arsitektur & Interior"
     | "Company Profile"
-    | "Creative Agency"
-    | "Bengkel & Otomotif";
+    | "Creative Agency";
 
 export interface TestShowcaseItem {
     id: string;
@@ -371,6 +372,38 @@ export const TEST_SHOWCASES: TestShowcaseItem[] = [
             "Selesaikan transaksi kasir dan klik 'Cetak Struk' untuk melihat animasi keluar kertas struk termal 80mm."
         ],
         highlights: ["Struk Termal 80mm", "Tiket Work Order Servis", "Katalog Sparepart & Jasa", "Histori Plat Motor", "Laporan Penjualan"]
+    },
+    {
+        id: "nuraya-muslim-fashion",
+        title: "NURAYA — Muslim Fashion & Modest Wear",
+        category: "Fashion Muslim",
+        file: "nuraya-muslim-fashion-index.html",
+        badge: "D2C Modest Wear",
+        version: "v1.0",
+        description: "Storefront busana muslimah D2C bernuansa warm earth-tone: kurasi gamis, jilbab, mukena, filter katalog cepat, drawer keranjang belanja, dan simulasi checkout order.",
+        testGuide: [
+            "Jelajahi katalog koleksi Gamis, Jilbab, dan Mukena dengan filter kategori interaktif.",
+            "Klik item produk untuk membuka quick modal detail varian warna dan ukuran.",
+            "Gunakan fitur Quick Add atau tambahkan ke Wishlist favorit.",
+            "Buka drawer keranjang belanja dan simulasikan alur checkout belanja online."
+        ],
+        highlights: ["Koleksi Gamis & Jilbab", "Drawer Keranjang Cepat", "Quick View Produk", "Wishlist Interaktif", "Desain D2C Editorial"]
+    },
+    {
+        id: "sakinah-muslim-fashion",
+        title: "Sakinah — Busana Muslimah Elegan",
+        category: "Fashion Muslim",
+        file: "sakinah-muslim-fashion-index.html",
+        badge: "Brand Modest Premium",
+        version: "v1.0",
+        description: "Platform e-commerce busana muslimah premium bernuansa emerald-gold: katalog abaya & gamis syar'i, pencarian instan, filter kategori, wishlist, dan sistem keranjang belanja terintegrasi.",
+        testGuide: [
+            "Coba fitur pencarian instan dan filter kategori busana (Gamis, Jilbab, Mukena).",
+            "Pilih produk untuk melihat foto resolusi tinggi, panduan ukuran, dan pemilihan warna.",
+            "Tambahkan produk ke keranjang belanja atau simpan ke daftar Wishlist.",
+            "Simulasikan checkout belanja dengan kode promo voucher diskon dan estimasi ongkos kirim."
+        ],
+        highlights: ["Tema Emerald & Gold", "Filter & Search Instan", "Voucher Promo Diskon", "Keranjang & Checkout", "Wishlist Koleksi"]
     }
 ];
 
@@ -378,6 +411,7 @@ export const CATEGORIES = [
     "Semua",
     "Kasir & Resto",
     "Bengkel & Otomotif",
+    "Fashion Muslim",
     "E-Commerce",
     "Healthcare",
     "Rental & Transportasi",
@@ -389,3 +423,4 @@ export const CATEGORIES = [
     "Company Profile",
     "Creative Agency",
 ] as const;
+
