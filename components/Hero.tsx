@@ -120,7 +120,7 @@ export default function Hero() {
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.8)]"></span>
                         </span>
                         <span className="text-xs sm:text-sm font-display font-semibold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-500 tracking-[0.15em] sm:tracking-[0.2em] relative z-10 uppercase">
-                            IT Agency Terbaik di Indonesia
+                            Partner IT Andalan Mu
                         </span>
                     </motion.div>
 
