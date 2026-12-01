@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useMemo, useEffect, Suspense } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
     TEST_SHOWCASES,
     CATEGORIES,
@@ -32,7 +31,6 @@ import {
 
 function TestShowcaseContent() {
     const searchParams = useSearchParams();
-    const router = useRouter();
 
     const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
     const [searchQuery, setSearchQuery] = useState<string>("");
@@ -40,7 +38,8 @@ function TestShowcaseContent() {
     const [deviceView, setDeviceView] = useState<"desktop" | "tablet" | "mobile">("desktop");
     const [iframeKey, setIframeKey] = useState<number>(0);
     const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
-    const [showGuideSidebar, setShowGuideSidebar] = useState<boolean>(true);
+    // ponytail: auto-hide guide drawer on mobile (< 768px) so user can test the app immediately
+    const [showGuideSidebar, setShowGuideSidebar] = useState<boolean>(false);
 
     // Sync modal with URL search param "?id=xxx"
     useEffect(() => {
@@ -49,6 +48,7 @@ function TestShowcaseContent() {
             const found = TEST_SHOWCASES.find((item) => item.id === idFromUrl);
             if (found) {
                 setActiveModalItem(found);
+                setShowGuideSidebar(window.innerWidth >= 768);
             }
         }
     }, [searchParams]);
@@ -59,7 +59,7 @@ function TestShowcaseContent() {
         setDeviceView("desktop");
         setIframeKey((prev) => prev + 1);
         setCheckedTasks({});
-        setShowGuideSidebar(true);
+        setShowGuideSidebar(window.innerWidth >= 768);
         const url = new URL(window.location.href);
         url.searchParams.set("id", item.id);
         window.history.pushState({}, "", url.toString());
@@ -110,7 +110,7 @@ function TestShowcaseContent() {
     return (
         <main className="min-h-screen bg-background-dark text-slate-300 selection:bg-primary selection:text-white pb-24">
             {/* Top Navigation */}
-            <nav className="fixed top-0 left-0 w-full z-40 p-4 sm:p-6 flex justify-between items-center bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+            <nav className="fixed top-0 left-0 w-full z-40 p-4 sm:p-6 flex justify-between items-center bg-[#050511]/95 border-b border-white/5">
                 <div className="flex items-center gap-3">
                     <Link
                         href="/showcase"
@@ -155,11 +155,7 @@ function TestShowcaseContent() {
 
             {/* Hero Header */}
             <header className="pt-28 sm:pt-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
+                <div>
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary-glow text-xs font-semibold uppercase tracking-wider mb-5">
                         <Sparkles className="w-3.5 h-3.5 text-primary" />
                         <span>Interactive Prototype Sandbox</span>
@@ -175,7 +171,7 @@ function TestShowcaseContent() {
                     <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base md:text-lg font-light leading-relaxed mb-8">
                         Bukan sekadar mockup gambar statis. Ini adalah prototipe aplikasi dan sistem nyata yang siap Anda klik, uji alur pesanannya, dan eksplorasi fiturnya secara langsung.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Search Bar & Filters */}
                 <div className="max-w-3xl mx-auto mb-8 space-y-4">
@@ -243,14 +239,10 @@ function TestShowcaseContent() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredShowcases.map((item, idx) => (
-                            <motion.div
+                        {filteredShowcases.map((item) => (
+                            <div
                                 key={item.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.35, delay: idx * 0.04 }}
-                                className="group rounded-3xl bg-white/[0.04] border border-white/10 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:shadow-[0_10px_30px_rgba(99,102,241,0.15)]"
+                                className="group rounded-3xl bg-[#0c0e1a] border border-white/10 hover:border-primary/50 transition-colors duration-200 flex flex-col justify-between overflow-hidden"
                             >
                                 <div className="p-6 sm:p-7 flex-1 flex flex-col">
                                     {/* Header Meta */}
@@ -326,7 +318,7 @@ function TestShowcaseContent() {
                                         <ExternalLink className="w-4 h-4" />
                                     </a>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 )}
@@ -354,17 +346,11 @@ function TestShowcaseContent() {
                 </div>
             </section>
 
-            {/* Fullscreen Interactive Runner Modal */}
-            <AnimatePresence>
-                {activeModalItem && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex flex-col"
-                    >
-                        {/* Modal Header Bar */}
-                        <div className="h-16 border-b border-white/10 bg-background-dark/90 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+            {/* Fullscreen Interactive Runner Modal (ponytail: no backdrop-blur-xl over live iframe, mobile overlay drawer) */}
+            {activeModalItem && (
+                <div className="fixed inset-0 z-50 bg-[#04050a] flex flex-col">
+                    {/* Modal Header Bar */}
+                    <div className="h-16 border-b border-white/10 bg-[#080a12] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
                             {/* Left: Info */}
                             <div className="flex items-center gap-3 overflow-hidden">
                                 <button
@@ -495,15 +481,8 @@ function TestShowcaseContent() {
                             </div>
 
                             {/* Floating/Collapsible Test Checklist Drawer */}
-                            <AnimatePresence>
-                                {showGuideSidebar && (
-                                    <motion.aside
-                                        initial={{ x: 300, opacity: 0 }}
-                                        animate={{ x: 0, opacity: 1 }}
-                                        exit={{ x: 300, opacity: 0 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="w-80 sm:w-88 border-l border-white/10 bg-background-dark/95 backdrop-blur-md p-5 flex flex-col justify-between overflow-y-auto shrink-0 z-20"
-                                    >
+                            {showGuideSidebar && (
+                                <aside className="absolute inset-y-0 right-0 md:static w-80 max-w-[85vw] border-l border-white/10 bg-[#090b14] p-5 flex flex-col justify-between overflow-y-auto shrink-0 z-20 shadow-2xl md:shadow-none">
                                         <div>
                                             <div className="flex items-center justify-between mb-4">
                                                 <div className="flex items-center gap-2">
@@ -574,13 +553,11 @@ function TestShowcaseContent() {
                                                 <span>Diskusi Demo Ini di WhatsApp</span>
                                             </a>
                                         </div>
-                                    </motion.aside>
-                                )}
-                            </AnimatePresence>
+                                </aside>
+                            )}
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                </div>
+            )}
         </main>
     );
 }

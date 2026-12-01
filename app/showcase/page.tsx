@@ -215,12 +215,10 @@ const mobileAppItems: MobileAppItem[] = [
 
 export default function Showcase() {
     const [activeTab, setActiveTab] = useState<'all' | 'website' | 'mobile'>('all');
-    const [hoveredIndex, setHoveredIndex] = useState<string | null>(null);
 
     return (
         <main className="min-h-screen bg-background-dark text-slate-300 selection:bg-primary selection:text-white pb-20">
-            {/* Fixed Background Noise */}
-            <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none z-0"></div>
+            {/* ponytail: removed fixed noise.svg overlay for smooth scrolling */}
 
             {/* Navbar Placeholder/Back Button */}
             <nav className="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
@@ -251,13 +249,13 @@ export default function Showcase() {
                     className="text-center mb-12"
                 >
                     <span className="text-primary-glow font-bold tracking-widest text-xs uppercase mb-4 block">
-                        Our Masterpieces
+                        UI Design &amp; Concept Gallery
                     </span>
                     <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-white mb-6">
                         Project <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-secondary">Showcase</span>
                     </h1>
-                    <p className="text-slate-400 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-                        Koleksi karya digital terbaik website & mobile app yang telah mentransformasi bisnis partner kami.
+                    <p className="text-slate-400 max-w-2xl mx-auto text-base sm:text-lg font-light leading-relaxed">
+                        Kumpulan contoh desain UI (antarmuka) website dan aplikasi mobile yang kami rancang untuk berbagai kategori bisnis — mulai dari company profile, e-commerce, hingga sistem F&amp;B. Ingin mencoba prototipe yang bisa langsung diklik? Buka menu <strong className="text-white font-medium">Test Showcase Live</strong> di bawah.
                     </p>
                 </motion.div>
 
@@ -331,30 +329,26 @@ export default function Showcase() {
                     {(activeTab === 'all' || activeTab === 'website') && (
                         <div>
                             {activeTab === 'all' && (
-                                <h2 className="text-2xl font-display font-bold text-white mb-6 flex items-center gap-3">
-                                    <span className="material-icons text-primary text-xl">web</span> Websites ({websiteItems.length})
-                                </h2>
+                                <div className="mb-6">
+                                    <h2 className="text-2xl font-display font-bold text-white flex items-center gap-3">
+                                        <span className="material-icons text-primary text-xl">web</span> Contoh UI Website ({websiteItems.length})
+                                    </h2>
+                                    <p className="text-sm text-slate-400 mt-1">
+                                        Referensi tampilan antarmuka website untuk berbagai lini usaha dan perusahaan.
+                                    </p>
+                                </div>
                             )}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {websiteItems.map((item, index) => (
-                                    <motion.div
-                                        key={`web-${index}`}
-                                        initial={{ opacity: 0, x: -50 }} // Horizontal reveal
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true, margin: "-50px" }}
-                                        transition={{ duration: 0.4, delay: index * 0.05 }}
-                                        className="" // Removed break-inside-avoid
-                                        onMouseEnter={() => setHoveredIndex(`web-${index}`)}
-                                        onMouseLeave={() => setHoveredIndex(null)}
-                                    >
-                                        <div className="group relative rounded-2xl overflow-hidden glass-panel border border-white/10 hover:border-primary/50 transition-all duration-500">
+                                    <div key={`web-${index}`}>
+                                        <div className="group relative rounded-2xl overflow-hidden glass-panel border border-white/10 hover:border-primary/50 transition-colors duration-300">
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity z-10" />
                                             <div className="relative aspect-[4/3] w-full bg-white/5">
                                                 <Image
                                                     src={item.src}
                                                     alt={item.title}
                                                     fill
-                                                    className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                                                    className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500 ease-out"
                                                     sizes="(max-width: 768px) 100vw, 33vw"
                                                 />
                                             </div>
@@ -363,7 +357,7 @@ export default function Showcase() {
                                                 <h3 className="text-xl font-display font-bold text-white group-hover:translate-x-1 transition-transform">{item.title}</h3>
                                             </div>
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 ))}
                             </div>
                         </div>
@@ -373,19 +367,20 @@ export default function Showcase() {
                     {(activeTab === 'all' || activeTab === 'mobile') && (
                         <div>
                             {activeTab === 'all' && (
-                                <h2 className="text-2xl font-display font-bold text-white mb-6 flex items-center gap-3 mt-12">
-                                    <span className="material-icons text-primary text-xl">smartphone</span> Mobile Apps ({mobileAppItems.length})
-                                </h2>
+                                <div className="mb-6 mt-12">
+                                    <h2 className="text-2xl font-display font-bold text-white flex items-center gap-3">
+                                        <span className="material-icons text-primary text-xl">smartphone</span> Contoh UI Mobile App ({mobileAppItems.length})
+                                    </h2>
+                                    <p className="text-sm text-slate-400 mt-1">
+                                        Eksplorasi desain layar aplikasi mobile (iOS &amp; Android) untuk alur pemesanan, pembayaran, hingga manajemen layanan.
+                                    </p>
+                                </div>
                             )}
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {mobileAppItems.map((item, index) => (
-                                    <motion.div
+                                    <div
                                         key={`app-${index}`}
-                                        initial={{ opacity: 0, x: -30 }} // Horizontal reveal, from left
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true, margin: "-50px" }} // Trigger earlier
-                                        transition={{ duration: 0.4, delay: index * 0.05 }} // Faster
-                                        className="rounded-3xl border border-white/5 bg-white/5 overflow-hidden hover:border-white/20 transition-all group"
+                                        className="rounded-3xl border border-white/5 bg-white/5 overflow-hidden hover:border-white/20 transition-colors group"
                                     >
                                         <div className="p-6 pb-2 border-b border-white/5 flex justify-between items-start">
                                             <div>
@@ -411,7 +406,7 @@ export default function Showcase() {
                                                 </div>
                                             ))}
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 ))}
                             </div>
                         </div>

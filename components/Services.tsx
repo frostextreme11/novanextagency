@@ -607,10 +607,10 @@ export default function Services() {
                         Prototype Showcase
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-4">
-                        Apa yang Bisa Kami Buatkan?
+                        Solusi yang Bisa Kami Bangun
                     </h2>
                     <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-                        Klik salah satu layanan — lihat langsung preview prototype-nya.
+                        Pilih jenis sistem di sebelah kanan untuk melihat gambaran tampilannya.
                     </p>
                     <div className="w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mt-6" />
                 </motion.div>
@@ -618,17 +618,14 @@ export default function Services() {
                 {/* ===== SPOTLIGHT AREA ===== */}
                 <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
                     {/* Left: highlighted prototype (large) */}
-                    <motion.div
-                        layout
-                        className="lg:w-[55%] xl:w-[58%] flex-shrink-0"
-                    >
+                    <div className="lg:w-[55%] xl:w-[58%] flex-shrink-0">
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeIndex}
-                                initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                                animate={{ opacity: 1, scale: 1, y: 0 }}
-                                exit={{ opacity: 0, scale: 0.96, y: -12 }}
-                                transition={{ duration: 0.5, ease: EASE }}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.35, ease: EASE }}
                                 className="glass-panel rounded-3xl p-5 sm:p-7 border border-white/10 relative overflow-hidden"
                             >
                                 {/* Glow */}
@@ -672,30 +669,25 @@ export default function Services() {
                                 </div>
                             </motion.div>
                         </AnimatePresence>
-                    </motion.div>
+                    </div>
 
                     {/* Right: thumbnail list */}
                     <div className="lg:flex-1 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
                         {services.map((service, i) => {
                             const isActive = i === activeIndex;
                             return (
-                                <motion.button
+                                <button
                                     key={i}
                                     onClick={() => handleSelect(i)}
-                                    layout
-                                    whileHover={{ scale: 1.03 }}
-                                    whileTap={{ scale: 0.97 }}
-                                    className={`relative text-left rounded-2xl p-3 sm:p-4 transition-all duration-300 border ${isActive
+                                    className={`relative text-left rounded-2xl p-3 sm:p-4 transition-all duration-200 border hover:scale-[1.02] active:scale-[0.98] ${isActive
                                         ? `bg-gradient-to-br ${service.accentFrom}/10 ${service.accentTo}/5 border-white/20 shadow-lg`
                                         : "glass-panel border-white/5 hover:bg-white/[0.04]"
                                         }`}
                                 >
                                     {/* Active indicator */}
                                     {isActive && (
-                                        <motion.div
-                                            layoutId="activeIndicator"
+                                        <div
                                             className={`absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r ${service.accentFrom} ${service.accentTo} rounded-t-2xl`}
-                                            transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                         />
                                     )}
                                     <div className="flex items-center gap-2.5">
@@ -715,18 +707,18 @@ export default function Services() {
                                         </div>
                                     </div>
 
-                                    {/* Progress bar for active */}
+                                    {/* Progress bar for active (ponytail: scaleX avoids layout recalc) */}
                                     {isActive && (
                                         <div className="mt-2 h-0.5 bg-white/10 rounded-full overflow-hidden">
                                             <motion.div
-                                                initial={{ width: "0%" }}
-                                                animate={{ width: "100%" }}
+                                                initial={{ scaleX: 0 }}
+                                                animate={{ scaleX: 1 }}
                                                 transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
-                                                className={`h-full bg-gradient-to-r ${service.accentFrom} ${service.accentTo} rounded-full`}
+                                                className={`h-full origin-left bg-gradient-to-r ${service.accentFrom} ${service.accentTo} rounded-full`}
                                             />
                                         </div>
                                     )}
-                                </motion.button>
+                                </button>
                             );
                         })}
                     </div>

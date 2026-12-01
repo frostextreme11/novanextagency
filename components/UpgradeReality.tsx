@@ -6,40 +6,40 @@ import { useRef } from "react";
 const oldMethods = [
     {
         icon: "block",
-        title: "Loading Lama = Customer Kabur",
-        desc: "Website yang lambat bikin pengunjung nggak sabar dan langsung close tab.",
+        title: "Website Lambat & Berantakan di HP",
+        desc: "Pengunjung langsung menutup halaman sebelum sempat membaca penawaran Anda.",
     },
     {
         icon: "running_with_errors",
-        title: "Semua Masih Manual",
-        desc: "Ribet ngurusin order, stok, dan laporan satu-satu. Rawan salah, buang waktu.",
+        title: "Order dan Stok Dicatat Manual",
+        desc: "Rawan selisih, butuh waktu lama merekap laporan, dan sulit dipantau saat bisnis berkembang.",
     },
     {
         icon: "visibility_off",
-        title: "Nggak Ada yang Nemuin",
-        desc: "Bisnis kamu nggak muncul di Google. Calon pelanggan malah pergi ke kompetitor.",
+        title: "Bisnis Sulit Ditemukan di Google",
+        desc: "Calon pembeli yang mencari produk Anda akhirnya lari ke kompetitor yang lebih siap.",
     },
 ];
 
 const newMethods = [
     {
         icon: "check",
-        title: "Website Ngebut, Pelanggan Betah",
-        desc: "Loading di bawah 1 detik. Pengunjung happy, conversion rate naik drastis.",
+        title: "Cepat, Ringan, dan Rapi di Semua Layar",
+        desc: "Pengunjung nyaman membaca informasi dan langsung terhubung ke WhatsApp atau checkout Anda.",
         gradient: "from-green-400 to-emerald-600",
         shadow: "shadow-green-500/30",
     },
     {
         icon: "check",
-        title: "Serba Otomatis, Kamu Tinggal Pantau",
-        desc: "Order masuk, stok update, laporan jadi — semuanya jalan sendiri 24/7.",
+        title: "Operasional Lebih Terstruktur",
+        desc: "Dari katalog, kasir, hingga dashboard admin dirancang sesuai alur kerja tim Anda.",
         gradient: "from-blue-400 to-indigo-600",
         shadow: "shadow-blue-500/30",
     },
     {
         icon: "check",
-        title: "Desain yang Bikin Orang Bilang Wow",
-        desc: "Tampilan premium yang bikin brand kamu keliatan mahal dan terpercaya.",
+        title: "Siap Ditemukan di Mesin Pencari",
+        desc: "Struktur halaman rapi, SEO dasar terpasang, dan siap dipasangkan iklan Google maupun Meta.",
         gradient: "from-purple-400 to-fuchsia-600",
         shadow: "shadow-purple-500/30",
     },
@@ -60,11 +60,10 @@ export default function UpgradeReality() {
                     className="text-center mb-16 sm:mb-20"
                 >
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6">
-                        Kenapa Harus Upgrade?
+                        Kenapa Bisnis Anda Butuh Sistem yang Tepat?
                     </h2>
                     <p className="text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
-                        Kalau masih pakai cara lama, siap-siap ketinggalan dari kompetitor.
-                        Lihat bedanya kalau pakai NovaNext.
+                        Bukan soal ikut-ikutan tren, tapi soal efisiensi kerja dan kepercayaan calon pelanggan.
                     </p>
                 </motion.div>
 
@@ -92,7 +91,7 @@ export default function UpgradeReality() {
                                     <span className="material-icons text-red-500">close</span>
                                 </div>
                                 <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-200">
-                                    Cara Lama
+                                    Tanpa Sistem yang Rapi
                                 </h3>
                             </div>
                             <ul className="space-y-6">
@@ -143,7 +142,7 @@ export default function UpgradeReality() {
                                     </span>
                                 </div>
                                 <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
-                                    Bareng NovaNext
+                                    Bersama NovaNext
                                 </h3>
                             </div>
                             <ul className="space-y-6">

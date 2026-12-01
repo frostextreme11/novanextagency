@@ -192,19 +192,19 @@ export default function Pricing() {
                 >
                     <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-primary/30 text-xs sm:text-sm font-semibold text-primary-glow mb-4">
                         <span className="material-icons text-sm text-primary">sell</span>
-                        Harga Transparan & Masuk Akal
+                        Harga Transparan, Tanpa Biaya Tersembunyi
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6">
-                        Pilih Paket, Langsung Jalan
+                        Pilih Paket Sesuai Tahap Bisnis Anda
                     </h2>
                     <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-                        Nggak perlu bingung. Tinggal pilih paket sesuai kebutuhan — paket website sudah termasuk hosting, domain resmi, dan SSL gratis.
+                        Semua paket website sudah termasuk domain resmi, cloud hosting, dan sertifikat SSL untuk tahun pertama.
                     </p>
                 </motion.div>
 
                 {/* Tab Switcher */}
                 <div className="flex justify-center mb-12 sm:mb-16">
-                    <div className="inline-flex p-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl gap-2">
+                    <div className="inline-flex p-1.5 rounded-2xl bg-white/5 border border-white/10 gap-2">
                         <button
                             type="button"
                             onClick={() => setCategory("website")}

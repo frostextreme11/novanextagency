@@ -107,32 +107,8 @@ export default function DigitalAds() {
 
     return (
         <section ref={ref} className="py-24 relative overflow-hidden">
-            {/* Background effects */}
+            {/* Background gradient (ponytail: removed 800px blur-[120px] & 6 infinite particle loops) */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-
-            {/* Floating particles */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {[...Array(6)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        className="absolute w-1 h-1 bg-primary-glow/30 rounded-full"
-                        style={{
-                            left: `${15 + i * 15}%`,
-                            top: `${20 + (i % 3) * 25}%`,
-                        }}
-                        animate={{
-                            y: [0, -30, 0],
-                            opacity: [0.2, 0.6, 0.2],
-                        }}
-                        transition={{
-                            duration: 4 + i,
-                            repeat: Infinity,
-                            delay: i * 0.5,
-                        }}
-                    />
-                ))}
-            </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header */}
@@ -146,18 +122,17 @@ export default function DigitalAds() {
                         <span className="material-icons text-sm">
                             campaign
                         </span>
-                        Ads & Promotion Strategy
+                        Layanan Tambahan · Iklan Digital
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
-                        Iklankan Produkmu,{" "}
+                        Datangkan Pembeli Lewat{" "}
                         <br className="hidden sm:block" />
                         <span className="text-gradient">
-                            Jangkau Lebih Banyak
+                            Iklan yang Terukur
                         </span>
                     </h2>
                     <p className="text-slate-400 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-                        NovaNext bantu semua lini bisnis merancang strategi
-                        beriklan dan promosi produk apapun di{" "}
+                        Website sudah siap, tapi belum ramai pengunjung? Kami bantu setup dan optimasi iklan di{" "}
                         <span className="text-blue-400 font-semibold">
                             Meta Ads
                         </span>{" "}
@@ -165,7 +140,7 @@ export default function DigitalAds() {
                         <span className="text-emerald-400 font-semibold">
                             Google Search
                         </span>
-                        . Apapun target kamu, kita optimalkan sampai tercapai.
+                        {" "}agar budget iklan Anda tepat sasaran.
                     </p>
                 </motion.div>
 

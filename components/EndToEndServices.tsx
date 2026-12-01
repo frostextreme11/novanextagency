@@ -24,10 +24,10 @@ export default function EndToEndServices() {
                 >
                     <div>
                         <span className="text-primary-glow font-bold tracking-widest text-xs uppercase mb-3 block">
-                            Full Service
+                            Layanan Utama
                         </span>
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white">
-                            Semua Kebutuhan Digital, Satu Tempat
+                            Semua Kebutuhan Digital, Satu Pintu
                         </h2>
                     </div>
                     <a
@@ -62,9 +62,9 @@ export default function EndToEndServices() {
                                     Web Development
                                 </h3>
                                 <p className="text-slate-400 mb-8 leading-relaxed text-sm sm:text-base">
-                                    Website yang nggak cuma keren dilihat, tapi juga ngebut,
-                                    SEO-friendly, dan bisa diakses dari HP manapun. Pakai
-                                    teknologi yang sama kayak startup Silicon Valley.
+                                    Company profile, landing page iklan, hingga sistem web custom.
+                                    Dibangun dengan struktur yang ringan, SEO-friendly, dan rapi di
+                                    semua layar agar siap dikembangkan seiring pertumbuhan bisnis Anda.
                                 </p>
                                 <div className="flex flex-wrap gap-3">
                                     {techTags.map((tag, i) => (
@@ -122,8 +122,8 @@ export default function EndToEndServices() {
                                 Mobile Apps
                             </h3>
                             <p className="text-slate-400 text-sm mb-6">
-                                Aplikasi native iOS & Android yang smooth banget — bikin
-                                pelanggan betah di genggaman mereka.
+                                Aplikasi Android &amp; iOS untuk kebutuhan booking, katalog member,
+                                hingga operasional internal — lengkap sampai proses rilis ke Play Store.
                             </p>
                         </div>
                         <div className="flex items-center gap-4 text-slate-500 mt-auto">
@@ -153,8 +153,8 @@ export default function EndToEndServices() {
                             E-Commerce
                         </h3>
                         <p className="text-slate-400 text-sm">
-                            Toko online yang jalan sendiri — payment otomatis, stok terupdate,
-                            dan siap handle ribuan transaksi tiap hari.
+                            Website toko online dengan manajemen produk, perhitungan ongkir,
+                            dan integrasi pembayaran otomatis maupun checkout WhatsApp.
                         </p>
                     </motion.div>
 
@@ -169,10 +169,10 @@ export default function EndToEndServices() {
                         <div className="relative z-10 p-6 sm:p-8 md:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-8 h-full">
                             <div className="text-center sm:text-left">
                                 <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-2">
-                                    Punya Ide Lain?
+                                    Butuh Sistem Khusus untuk Bisnis Anda?
                                 </h3>
                                 <p className="text-indigo-200 text-sm sm:text-base">
-                                    Ceritain aja kebutuhan kamu — kita buatin solusi yang tepat.
+                                    Ceritakan alur kerja atau kendala tim Anda — kami bantu petakan solusinya secara gratis.
                                 </p>
                             </div>
                             <a
@@ -181,7 +181,7 @@ export default function EndToEndServices() {
                                 rel="noopener noreferrer"
                                 className="bg-white text-indigo-900 px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base font-bold shadow-lg hover:bg-indigo-50 transition-all transform hover:scale-105 flex items-center gap-2 whitespace-nowrap"
                             >
-                                Chat Sekarang
+                                Diskusi via WhatsApp
                                 <span className="material-icons">arrow_forward</span>
                             </a>
                         </div>
